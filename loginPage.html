@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoVision - Authentication</title>
+    <link rel="stylesheet" href="./Assets/CSS/loginPage.css">
+</head>
+<body>
+    <!-- Professional Background -->
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">AlgoVision</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="auth-container">
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="auth-header">
+                    <h1 class="auth-title">Welcome back</h1>
+                    <p class="auth-subtitle">Sign in to your AlgoVision account</p>
+                </div>
+
+                <form id="loginFormActual" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email address</label>
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            class="form-input" 
+                            placeholder="Enter your email"
+                            required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div class="password-container">
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                class="form-input" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                👁️
+                            </button>
+                        </div>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#" onclick="showAlert('Forgot password clicked!')">Forgot your password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign in
+                    </button>
+                </form>
+
+                <div class="divider"><span>OR</span></div>
+
+                <div class="social-auth">
+                    <button class="social-button" onclick="showAlert('Google login clicked!')">
+                        Google
+                    </button>
+                    <button class="social-button" onclick="showAlert('GitHub login clicked!')">
+                        GitHub
+                    </button>
+                </div>
+
+                <div class="auth-toggle">
+                    Don't have an account? <a href="#" onclick="toggleAuthForms()">Sign up</a>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" style="display: none;">
+                <div class="auth-header">
+                    <h1 class="auth-title">Create account</h1>
+                    <p class="auth-subtitle">Join AlgoVision today</p>
+                </div>
+
+                <form id="signupFormActual" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="signupUsername">Username</label>
+                        <input 
+                            type="text" 
+                            id="signupUsername" 
+                            class="form-input" 
+                            placeholder="Enter your username"
+                            required>
+                        <div class="error-message" id="signupUsernameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupEmail">Email address</label>
+                        <input 
+                            type="email" 
+                            id="signupEmail" 
+                            class="form-input" 
+                            placeholder="Enter your email"
+                            required>
+                        <div class="error-message" id="signupEmailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupPassword">Password</label>
+                        <div class="password-container">
+                            <input 
+                                type="password" 
+                                id="signupPassword" 
+                                class="form-input" 
+                                placeholder="Create a password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">
+                                👁️
+                            </button>
+                        </div>
+                        <div class="error-message" id="signupPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                        <div class="password-container">
+                            <input 
+                                type="password" 
+                                id="signupConfirmPassword" 
+                                class="form-input" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('signupConfirmPassword')">
+                                👁️
+                            </button>
+                        </div>
+                        <div class="error-message" id="signupConfirmPasswordError"></div>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign up
+                    </button>
+                </form>
+
+                <div class="divider"><span>OR</span></div>
+
+                <div class="social-auth">
+                    <button class="social-button" onclick="showAlert('Google login clicked!')">
+                        Google
+                    </button>
+                    <button class="social-button" onclick="showAlert('GitHub login clicked!')">
+                        GitHub
+                    </button>
+                </div>
+
+                <div class="auth-toggle">
+                    Already have an account? <a href="#" onclick="toggleAuthForms()">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   
+<!-- Your existing JS -->
+<script src="./Assets/JS/loginPage.js"></script>
+
+ <!-- Firebase JS (keep at bottom) -->
+    <script type="module" > 
+// Import Firebase modules
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// ✅ Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyAI8YaQkHgUVlz6Q_bq2vhJFRTGY11Jqlk",
+  authDomain: "algovision-1911c.firebaseapp.com",
+  databaseURL: "https://algovision-1911c-default-rtdb.firebaseio.com", // ✅ IMPORTANT
+  projectId: "algovision-1911c",
+  storageBucket: "algovision-1911c.appspot.com",
+  messagingSenderId: "2763071993",
+  appId: "1:2763071993:web:7f1663feef29be76775d28",
+  measurementId: "G-YHLHE6H08S"
+};
+
+// ✅ Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+// ✅ SIGNUP handler
+document.getElementById('signupFormActual').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById('signupEmail').value;
+  const password = document.getElementById('signupPassword').value;
+  const username = document.getElementById('signupUsername')?.value || "User";
+
+  createUserWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      const user = userCredential.user;
+
+      // ✅ Save to Realtime Database
+      set(ref(db, 'users/' + user.uid), {
+        username: username,
+        email: email,
+        createdAt: new Date().toISOString()
+      });
+
+      alert("✅ Signup successful!");
+      toggleAuthForms();
+    })
+    .catch((error) => {
+      alert("❌ Signup error: " + error.message);
+    });
+});
+
+// ✅ LOGIN handler
+document.getElementById('loginFormActual').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      alert("✅ Login successful!");
+       window.location.href = "index.html"; // optional redirect
+      
+    })
+    .catch((error) => {
+      alert("❌ Login error: " + error.message);
+    });
+});
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search Visualization</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #004080;
+            --accent-cyan: #00ccff;
+            --dark-bg: #0f0f1a;
+            --card-bg: rgba(20, 20, 35, 0.9);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --accent-green: #00ff88;
+            --accent-orange: #ff8800;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --accent-red: #ff4444;
+            --accent-purple: #8844ff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Professional Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            overflow: hidden;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 102, 204, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 204, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: slideGrid 20s linear infinite;
+        }
+
+        @keyframes slideGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .code-element {
+            position: absolute;
+            color: var(--accent-cyan);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            opacity: 0.3;
+            animation: floatCode 15s infinite linear;
+        }
+
+        @keyframes floatCode {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-cyan);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+            background: rgba(0, 204, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            margin-top: 100px;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #00e5ff;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: block;
+        }
+
+        .page-content.hidden {
+            display: none;
+        }
+
+        /* Theory Button */
+        .theory-button {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 999;
+            background: linear-gradient(45deg, var(--accent-green), #00cc6a);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .theory-button:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Theory Page Styles */
+        .download-button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 15px auto;
+            display: block;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .theory-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .theory-section h2 {
+            color: var(--accent-cyan);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .theory-section h3 {
+            color: var(--accent-green);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .theory-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Algorithm Code Block */
+        .algorithm-code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-cyan);
+            font-family: 'Courier New', monospace;
+            color: var(--text-primary);
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .algorithm-code pre {
+            white-space: pre;
+            word-wrap: normal;
+            overflow-x: auto;
+        }
+
+        .code {
+            font-size: 1.1rem;
+            font-family: monospace;
+        }
+
+        /* Complexity Table */
+        .complexity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .complexity-table table {
+            width: 100%;
+            min-width: 600px;
+        }
+
+        .complexity-table th,
+        .complexity-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .complexity-table th {
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        .complexity-table td {
+            color: var(--text-secondary);
+        }
+
+        .complexity-table .worst {
+            color: #ff6b6b;
+        }
+
+        .complexity-table .best {
+            color: var(--accent-green);
+        }
+
+        .complexity-table .average {
+            color: var(--accent-orange);
+        }
+
+        /* Back Button */
+        .back-button {
+            background: linear-gradient(45deg, var(--accent-orange), #cc6600);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 136, 0, 0.4);
+        }
+
+        /* Input Section */
+        .input-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-size: 1rem;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 204, 255, 0.3);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: inherit;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-cyan));
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Visualization Section */
+        .visualization-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        #elements {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-height: 120px;
+            align-items: center;
+            position: relative;
+        }
+
+        .element {
+            width: 70px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            text-align: center;
+            border-radius: 10px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px 4px;
+        }
+
+        .element-value {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .element-index {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+
+        .element.current {
+            background: linear-gradient(135deg, #ff6347, #cc4a37) !important;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 99, 71, 0.4);
+            animation: glow-red 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-red {
+            from { box-shadow: 0 6px 20px rgba(255, 99, 71, 0.4); }
+            to { box-shadow: 0 8px 25px rgba(255, 99, 71, 0.6); }
+        }
+
+        .element.found {
+            background: linear-gradient(135deg, #00ff88, #00cc6a) !important;
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+            animation: glow-green 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-green {
+            from { box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4); }
+            to { box-shadow: 0 8px 25px rgba(0, 255, 136, 0.6); }
+        }
+
+        .element.eliminated {
+            background: linear-gradient(135deg, #666, #444) !important;
+            opacity: 0.4;
+            transform: scale(0.9);
+        }
+
+        .element.left-bound {
+            border: 3px solid var(--accent-purple) !important;
+            background: linear-gradient(135deg, #8844ff, #6633cc) !important;
+        }
+
+        .element.right-bound {
+            border: 3px solid var(--accent-orange) !important;
+            background: linear-gradient(135deg, #ff8800, #cc6600) !important;
+        }
+
+        .element.mid {
+            background: linear-gradient(135deg, #ff6347, #cc4a37) !important;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 99, 71, 0.4);
+        }
+
+        /* Range Indicators */
+        .range-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .range-indicator {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .left-indicator {
+            background: linear-gradient(45deg, var(--accent-purple), #6633cc);
+            color: white;
+        }
+
+        .mid-indicator {
+            background: linear-gradient(45deg, #ff6347, #cc4a37);
+            color: white;
+        }
+
+        .right-indicator {
+            background: linear-gradient(45deg, var(--accent-orange), #cc6600);
+            color: white;
+        }
+
+        /* Search Result */
+        .search-result {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .search-result.found {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+            border: 2px solid var(--accent-green);
+        }
+
+        .search-result.not-found {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--accent-red);
+            border: 2px solid var(--accent-red);
+        }
+
+        /* Code Section */
+        .code-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .code h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent-green);
+            font-size: 1.5rem;
+        }
+
+        .code div {
+            padding: 8px 12px;
+            margin: 4px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            color: #000;
+            font-weight: bold;
+            transform: translateX(10px);
+            box-shadow: 0 2px 10px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Controls Section */
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .controls input[type="range"] {
+            width: 150px;
+            margin: 0 10px;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+
+            .main-container {
+                padding: 1.5rem;
+                margin-top: 90px;
+            }
+
+            .heading {
+                font-size: 2rem;
+            }
+
+            .theory-section {
+                padding: 1.5rem;
+            }
+
+            .theory-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .theory-section h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(15, 15, 26, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.5);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                padding: 1rem 0;
+                width: 100%;
+            }
+
+            .nav-links a {
+                width: 100%;
+                display: block;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .main-container {
+                padding: 1rem;
+                margin-top: 80px;
+            }
+
+            .heading {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .input-section,
+            .visualization-section,
+            .code-section,
+            .controls,
+            .theory-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .input-row {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .input-row label {
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            input[type="number"],
+            input[type="text"] {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            #numberInputs {
+                width: 100%;
+                justify-content: center !important;
+            }
+
+            #numberInputs input {
+                width: 70px !important;
+                min-width: 70px;
+            }
+
+            #elements {
+                gap: 8px;
+            }
+
+            .element {
+                width: 60px;
+                height: 70px;
+                font-size: 0.9rem;
+            }
+
+            .element-value {
+                font-size: 1rem;
+            }
+
+            .element-index {
+                font-size: 0.7rem;
+            }
+
+            .range-indicators {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .range-indicator {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+
+            .search-result {
+                font-size: 1rem;
+                padding: 0.8rem;
+            }
+
+            .code div {
+                font-size: 0.85rem;
+                padding: 6px 8px;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+
+            .controls button {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .speed-control {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+
+            .speed-control input[type="range"] {
+                flex: 1;
+            }
+
+            .theory-button {
+                display: none;
+            }
+
+            .theory-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .theory-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .theory-section p {
+                font-size: 0.95rem;
+            }
+
+            .algorithm-code {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .complexity-table {
+                font-size: 0.85rem;
+            }
+
+            .complexity-table th,
+            .complexity-table td {
+                padding: 8px 6px;
+                font-size: 0.8rem;
+            }
+
+            .back-button,
+            .download-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+                    @media (max-width: 480px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .heading {
+                font-size: 1.5rem;
+            }
+
+            .main-container {
+                padding: 0.8rem;
+            }
+
+            .input-section,
+            .visualization-section,
+            .code-section,
+            .controls,
+            .theory-section {
+                padding: 1rem 0.8rem;
+            }
+
+            .element {
+                width: 50px;
+                height: 60px;
+                font-size: 0.85rem;
+                padding: 6px 3px;
+            }
+
+            .element-value {
+                font-size: 0.9rem;
+            }
+
+            .element-index {
+                font-size: 0.65rem;
+            }
+
+            #numberInputs input {
+                width: 60px !important;
+                min-width: 60px;
+                padding: 8px 4px;
+                font-size: 0.9rem;
+            }
+
+            .range-indicators {
+                font-size: 0.75rem;
+            }
+
+            .range-indicator {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+
+            .code div {
+                font-size: 0.75rem;
+            }
+
+            .theory-section h2 {
+                font-size: 1.2rem;
+            }
+
+            .theory-section h3 {
+                font-size: 1rem;
+            }
+
+            .theory-section p {
+                font-size: 0.9rem;
+            }
+
+            .complexity-table th,
+            .complexity-table td {
+                padding: 6px 4px;
+                font-size: 0.75rem;
+            }
+        }
+        .theory-button {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 999;
+            background: linear-gradient(45deg, var(--accent-green), #00cc6a);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .theory-button:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Mobile Theory Button */
+        .theory-button-mobile {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background: linear-gradient(45deg, var(--accent-green), #00cc6a);
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theory-button-mobile:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.7);
+        }
+
+        .theory-button-mobile:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Professional Background -->
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Theory Button -->
+    <button class="theory-button" onclick="showTheory()">📚 Theory</button>
+
+    <header>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">AlgoVision</a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <!-- Main Visualization Page -->
+        <div id="mainPage" class="page-content">
+            <h1 class="heading">Binary Search with Voice</h1>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <div class="input-row">
+                        <label for="elementCount">How many elements in the array?</label>
+                        <input type="number" id="elementCount" placeholder="e.g., 8" min="1" max="12" value="8">
+                        <button onclick="generateInputs()">Generate Inputs</button>
+                    </div>
+
+                    <div id="dynamicInputs" style="display: none;">
+                        <div class="input-row" style="flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                            <span style="width: 100%; text-align: center; color: var(--text-secondary);">Enter the sorted array elements:</span>
+                            <div id="numberInputs" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
+                        </div>
+                        <div class="input-row" style="margin-top: 15px;">
+                            <label for="searchElement">Element to search:</label>
+                            <input type="number" id="searchElement" placeholder="e.g., 42">
+                            <button onclick="startSearching()">Start Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <div class="range-indicators" id="rangeIndicators" style="display: none;">
+                    <div class="range-indicator left-indicator">Left: <span id="leftValue">-</span></div>
+                    <div class="range-indicator mid-indicator">Mid: <span id="midValue">-</span></div>
+                    <div class="range-indicator right-indicator">Right: <span id="rightValue">-</span></div>
+                </div>
+                <div id="elements"></div>
+                <div id="searchResult" class="search-result" style="display: none;"></div>
+            </div>
+
+            <!-- Code Section -->
+            <div class="code-section">
+                <div class="code">
+                    <h2>BINARY SEARCH ALGORITHM</h2>
+                    <div id="l1">left = 0, right = n-1</div>
+                    <div id="l2">while left <= right</div>
+                    <div id="l3">&nbsp;&nbsp;mid = (left + right) / 2</div>
+                    <div id="l4">&nbsp;&nbsp;if arr[mid] == target</div>
+                    <div id="l5">&nbsp;&nbsp;&nbsp;&nbsp;return mid</div>
+                    <div id="l6">&nbsp;&nbsp;else if arr[mid] < target</div>
+                    <div id="l7">&nbsp;&nbsp;&nbsp;&nbsp;left = mid + 1</div>
+                    <div id="l8">&nbsp;&nbsp;else right = mid - 1</div>
+                    <div id="l9">return -1 (not found)</div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls">
+                <button onclick="pause()">⏸ Pause</button>
+                <button onclick="resume()">▶ Play</button>
+                <div class="speed-control">
+                    <span>Speed:</span>
+                    <input type="range" id="speedControl" min="100" max="2000" step="100" value="1500" />
+                </div>
+                <button onclick="toggleNarration()">🔊 Narration: <span id="voiceState">ON</span></button>
+                <button onclick="reset()">🔁 Reset</button>
+            </div>
+        </div>
+
+        <!-- Theory Page -->
+        <div id="theoryPage" class="page-content hidden">
+            <button class="back-button" onclick="showMain()">← Back to Visualization</button>
+
+            <h1 class="heading">Binary Search - Theory & Analysis</h1>
+
+            <!-- Overview Section -->
+            <div class="theory-section">
+                <h2>📖 Algorithm Overview</h2>
+                <button onclick="downloadTheoryPDF()" class="download-button">📥 Download Theory PDF</button>
+                
+                <p>Binary Search is an efficient searching algorithm that works on sorted arrays by repeatedly dividing the search interval in half. It compares the target value with the middle element and eliminates half of the remaining elements in each step.</p>
+
+                <p>The algorithm maintains three pointers: left (start), right (end), and mid (middle). By comparing the target with the middle element, it decides whether to search in the left or right half, effectively reducing the search space by half in each iteration.</p>
+
+                <h3>Key Characteristics:</h3>
+                <p>• <strong>Efficient:</strong> O(log n) time complexity makes it very fast</p>
+                <p>• <strong>Requires sorted data:</strong> Array must be sorted beforehand</p>
+                <p>• <strong>Divide and conquer:</strong> Uses divide and conquer strategy</p>
+                <p>• <strong>Space efficient:</strong> Uses O(1) space for iterative version</p>
+            </div>
+
+            <!-- Algorithm Section -->
+            <div class="theory-section">
+                <h2>🔧 Detailed Algorithm</h2>
+
+                <h3>Step-by-Step Process:</h3>
+                <p><strong>Step 1:</strong> Initialize left = 0 and right = n-1 (array bounds)</p>
+                <p><strong>Step 2:</strong> While left ≤ right, continue searching</p>
+                <p><strong>Step 3:</strong> Calculate mid = (left + right) / 2</p>
+                <p><strong>Step 4:</strong> Compare arr[mid] with target:</p>
+                <p>&nbsp;&nbsp;• If arr[mid] == target: Element found, return mid</p>
+                <p>&nbsp;&nbsp;• If arr[mid] < target: Search right half (left = mid + 1)</p>
+                <p>&nbsp;&nbsp;• If arr[mid] > target: Search left half (right = mid - 1)</p>
+                <p><strong>Step 5:</strong> Repeat until element found or left > right</p>
+                <p><strong>Step 6:</strong> If left > right, element not found, return -1</p>
+            </div>
+
+            <!-- Time Complexity Section -->
+            <div class="theory-section">
+                <h2>⏱️ Time & Space Complexity Analysis</h2>
+
+                <table class="complexity-table">
+                    <tr>
+                        <th>Case</th>
+                        <th>Time Complexity</th>
+                        <th>Space Complexity</th>
+                        <th>Explanation</th>
+                    </tr>
+                    <tr>
+                        <td class="best">Best Case</td>
+                        <td class="best">O(1)</td>
+                        <td rowspan="3">O(1) iterative<br>O(log n) recursive</td>
+                        <td>Element found at middle position</td>
+                    </tr>
+                    <tr>
+                        <td class="average">Average Case</td>
+                        <td class="average">O(log n)</td>
+                        <td>Element found after log n comparisons</td>
+                    </tr>
+                    <tr>
+                        <td class="worst">Worst Case</td>
+                        <td class="worst">O(log n)</td>
+                        <td>Element at extreme position or not found</td>
+                    </tr>
+                </table>
+
+                <h3>Detailed Analysis:</h3>
+                <p><strong>Best Case:</strong> O(1) when target element is at the middle position</p>
+                <p><strong>Average Case:</strong> O(log n) as we eliminate half elements in each step</p>
+                <p><strong>Worst Case:</strong> O(log n) when element is at extreme end or not present</p>
+                <p><strong>Space Complexity:</strong> O(1) for iterative, O(log n) for recursive due to call stack</p>
+            </div>
+
+            <!-- Advantages & Disadvantages -->
+            <div class="theory-section">
+                <h2>⚖️ Advantages & Disadvantages</h2>
+
+                <h3>✅ Advantages:</h3>
+                <p>• <strong>Very Fast:</strong> O(log n) time complexity is extremely efficient</p>
+                <p>• <strong>Predictable Performance:</strong> Consistent logarithmic time complexity</p>
+                <p>• <strong>Memory Efficient:</strong> Uses only O(1) extra space (iterative version)</p>
+                <p>• <strong>Scalable:</strong> Works efficiently even with very large datasets</p>
+                <p>• <strong>Optimal for Sorted Data:</strong> Best searching algorithm for sorted arrays</p>
+
+                <h3>❌ Disadvantages:</h3>
+                <p>• <strong>Requires Sorted Data:</strong> Array must be sorted beforehand</p>
+                <p>• <strong>Sorting Overhead:</strong> If data isn't sorted, sorting takes O(n log n) time</p>
+                <p>• <strong>Not Suitable for Linked Lists:</strong> Requires random access to elements</p>
+                <p>• <strong>Overkill for Small Arrays:</strong> Linear search might be simpler for small datasets</p>
+            </div>
+
+            <!-- Implementation Code -->
+            <div class="theory-section">
+                <h2>💻 Implementation Code</h2>
+
+                <h3>Python Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+def binary_search(arr, target):
+    """
+    Perform binary search on a sorted array
+    Returns index if found, -1 otherwise
+    """
+    left = 0
+    right = len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        
+        if arr[mid] == target:
+            return mid  # Element found at index mid
+        elif arr[mid] < target:
+            left = mid + 1  # Search right half
+        else:
+            right = mid - 1  # Search left half
+    
+    return -1  # Element not found
+
+# Example usage
+arr = [11, 12, 22, 25, 34, 64, 90]  # Must be sorted
+target = 22
+result = binary_search(arr, target)
+
+if result != -1:
+    print(f"Element {target} found at index {result}")
+else:
+    print(f"Element {target} not found in array")
+                    </pre>
+                </div>
+
+                <h3>JavaScript Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+function binarySearch(arr, target) {
+    let left = 0;
+    let right = arr.length - 1;
+    
+    while (left <= right) {
+        const mid = Math.floor((left + right) / 2);
+        
+        if (arr[mid] === target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    
+    return -1;
+}
+
+// Example usage
+const arr = [11, 12, 22, 25, 34, 64, 90];
+const target = 22;
+const result = binarySearch(arr, target);
+
+if (result !== -1) {
+    console.log(`Element ${target} found at index ${result}`);
+} else {
+    console.log(`Element ${target} not found`);
+}
+                    </pre>
+                </div>
+
+                <h3>Java Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+public class BinarySearch {
+    
+    public static int binarySearch(int[] arr, int target) {
+        int left = 0;
+        int right = arr.length - 1;
+        
+        while (left <= right) {
+            int mid = left + (right - left) / 2; // Prevents overflow
+            
+            if (arr[mid] == target) {
+                return mid; // Element found at index mid
+            } else if (arr[mid] < target) {
+                left = mid + 1; // Search right half
+            } else {
+                right = mid - 1; // Search left half
+            }
+        }
+        
+        return -1; // Element not found
+    }
+    
+    // Recursive implementation
+    public static int binarySearchRecursive(int[] arr, int target, 
+                                           int left, int right) {
+        if (left > right) {
+            return -1; // Base case: element not found
+        }
+        
+        int mid = left + (right - left) / 2;
+        
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            return binarySearchRecursive(arr, target, mid + 1, right);
+        } else {
+            return binarySearchRecursive(arr, target, left, mid - 1);
+        }
+    }
+    
+    public static void main(String[] args) {
+        int[] arr = {11, 12, 22, 25, 34, 64, 90}; // Must be sorted
+        int target = 22;
+        
+        int result = binarySearch(arr, target);
+        
+        if (result != -1) {
+            System.out.println("Element " + target + 
+                             " found at index " + result);
+        } else {
+            System.out.println("Element " + target + " not found");
+        }
+    }
+}
+                    </pre>
+                </div>
+
+                <h3>C Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+#include &lt;stdio.h&gt;
+
+int binarySearch(int arr[], int n, int target) {
+    int left = 0;
+    int right = n - 1;
+    
+    while (left <= right) {
+        int mid = left + (right - left) / 2; // Prevents overflow
+        
+        if (arr[mid] == target) {
+            return mid; // Element found at index mid
+        } else if (arr[mid] < target) {
+            left = mid + 1; // Search right half
+        } else {
+            right = mid - 1; // Search left half
+        }
+    }
+    
+    return -1; // Element not found
+}
+
+// Recursive implementation
+int binarySearchRecursive(int arr[], int target, int left, int right) {
+    if (left > right) {
+        return -1; // Base case: element not found
+    }
+    
+    int mid = left + (right - left) / 2;
+    
+    if (arr[mid] == target) {
+        return mid;
+    } else if (arr[mid] < target) {
+        return binarySearchRecursive(arr, target, mid + 1, right);
+    } else {
+        return binarySearchRecursive(arr, target, left, mid - 1);
+    }
+}
+
+int main() {
+    int arr[] = {11, 12, 22, 25, 34, 64, 90}; // Must be sorted
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int target = 22;
+    
+    int result = binarySearch(arr, n, target);
+    
+    if (result != -1) {
+        printf("Element %d found at index %d\n", target, result);
+    } else {
+        printf("Element %d not found\n", target);
+    }
+    
+    return 0;
+}
+                    </pre>
+                </div>
+
+                <h3>C++ Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int binarySearch(const std::vector&lt;int&gt;& arr, int target) {
+    int left = 0;
+    int right = arr.size() - 1;
+    
+    while (left <= right) {
+        int mid = left + (right - left) / 2; // Prevents overflow
+        
+        if (arr[mid] == target) {
+            return mid; // Element found at index mid
+        } else if (arr[mid] < target) {
+            left = mid + 1; // Search right half
+        } else {
+            right = mid - 1; // Search left half
+        }
+    }
+    
+    return -1; // Element not found
+}
+
+// Recursive implementation
+int binarySearchRecursive(const std::vector&lt;int&gt;& arr, int target, 
+                         int left, int right) {
+    if (left > right) {
+        return -1; // Base case: element not found
+    }
+    
+    int mid = left + (right - left) / 2;
+    
+    if (arr[mid] == target) {
+        return mid;
+    } else if (arr[mid] < target) {
+        return binarySearchRecursive(arr, target, mid + 1, right);
+    } else {
+        return binarySearchRecursive(arr, target, left, mid - 1);
+    }
+}
+
+int main() {
+    std::vector&lt;int&gt; arr = {11, 12, 22, 25, 34, 64, 90}; // Must be sorted
+    int target = 22;
+    
+    int result = binarySearch(arr, target);
+    
+    if (result != -1) {
+        std::cout << "Element " << target << " found at index " 
+                  << result << std::endl;
+    } else {
+        std::cout << "Element " << target << " not found" << std::endl;
+    }
+    
+    return 0;
+}
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Applications Section -->
+            <div class="theory-section">
+                <h2>🚀 Real-World Applications</h2>
+
+                <h3>Common Use Cases:</h3>
+                <p>• <strong>Database Indexing:</strong> Finding records in sorted database indexes</p>
+                <p>• <strong>Dictionary/Phone Books:</strong> Looking up words or names in sorted lists</p>
+                <p>• <strong>Library Systems:</strong> Finding books sorted by ISBN or catalog number</p>
+                <p>• <strong>Search Engines:</strong> Searching through sorted web page rankings</p>
+                <p>• <strong>Computer Graphics:</strong> Ray tracing and collision detection</p>
+                <p>• <strong>Financial Systems:</strong> Finding transactions in chronologically sorted data</p>
+                <p>• <strong>Game Development:</strong> AI pathfinding and sorted high scores</p>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="theory-section">
+                <h2>🔄 Comparison with Other Search Algorithms</h2>
+
+                <table class="complexity-table">
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Time Complexity</th>
+                        <th>Space Complexity</th>
+                        <th>Data Requirement</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                    <tr>
+                        <td>Linear Search</td>
+                        <td>O(n)</td>
+                        <td>O(1)</td>
+                        <td>Any order</td>
+                        <td>Small/unsorted data</td>
+                    </tr>
+                    <tr>
+                        <td>Binary Search</td>
+                        <td>O(log n)</td>
+                        <td>O(1)</td>
+                        <td>Sorted</td>
+                        <td>Large sorted data</td>
+                    </tr>
+                    <tr>
+                        <td>Hash Search</td>
+                        <td>O(1) avg</td>
+                        <td>O(n)</td>
+                        <td>Hashable</td>
+                        <td>Fast lookups</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Mathematical Analysis -->
+            <div class="theory-section">
+                <h2>🧮 Mathematical Analysis</h2>
+
+                <h3>Why O(log n)?</h3>
+                <p>In each step, binary search eliminates half of the remaining elements:</p>
+                <p>• Step 1: n elements → n/2 elements</p>
+                <p>• Step 2: n/2 elements → n/4 elements</p>
+                <p>• Step 3: n/4 elements → n/8 elements</p>
+                <p>• Step k: n/2^k elements</p>
+
+                <p>The search ends when we have 1 element left: n/2^k = 1</p>
+                <p>Solving for k: 2^k = n → k = log₂(n)</p>
+                <p>Therefore, maximum steps = ⌊log₂(n)⌋ + 1</p>
+
+                <h3>Recurrence Relation:</h3>
+                <p>T(n) = T(n/2) + O(1)</p>
+                <p>Using Master Theorem: T(n) = O(log n)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 AlgoVision. Educational tool for algorithm visualization.</p>
+    </div>
+
+    <script>
+        // Global variables
+        let elements = [];
+        let searchElement = null;
+        let left = 0;
+        let right = 0;
+        let mid = 0;
+        let isSearching = false;
+        let isPaused = false;
+        let searchSpeed = 1500;
+        let voiceEnabled = true;
+        let iterations = 0;
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                const hamburger = document.querySelector('.hamburger');
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Initialize floating code elements
+        function initFloatingElements() {
+            const codeSnippets = [
+                'while(left <= right)',
+                'mid = (left + right) / 2',
+                'if(arr[mid] == target)',
+                'O(log n)',
+                'binary_search()',
+                'left = mid + 1',
+                'right = mid - 1',
+                'return mid',
+                'divide and conquer',
+                'sorted array'
+            ];
+
+            setInterval(() => {
+                if (Math.random() < 0.3) {
+                    const element = document.createElement('div');
+                    element.className = 'code-element';
+                    element.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+                    element.style.left = Math.random() * 100 + '%';
+                    element.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    document.getElementById('codeElements').appendChild(element);
+
+                    setTimeout(() => {
+                        element.remove();
+                    }, 15000);
+                }
+            }, 2000);
+        }
+
+        // Speech synthesis function
+        function speak(text) {
+            return new Promise(resolve => {
+                if (!voiceEnabled || !('speechSynthesis' in window)) return resolve();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                utterance.onend = resolve;
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        // Generate input fields
+        function generateInputs() {
+            const count = parseInt(document.getElementById('elementCount').value);
+
+            if (count < 1 || count > 12) {
+                alert('Please enter a number between 1 and 12');
+                return;
+            }
+
+            const container = document.getElementById('numberInputs');
+            container.innerHTML = '';
+
+            for (let i = 0; i < count; i++) {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.placeholder = `Element ${i + 1}`;
+                input.style.width = '80px';
+                input.style.margin = '5px';
+                container.appendChild(input);
+            }
+
+            document.getElementById('dynamicInputs').style.display = 'block';
+        }
+
+        // Start the search process
+        function startSearching() {
+            if (isSearching) return;
+
+            // Get array elements
+            const inputs = document.querySelectorAll('#numberInputs input');
+            elements = [];
+
+            for (let input of inputs) {
+                if (input.value === '') {
+                    alert('Please fill all array elements');
+                    return;
+                }
+                elements.push(parseInt(input.value));
+            }
+
+            // Check if array is sorted
+            for (let i = 0; i < elements.length - 1; i++) {
+                if (elements[i] > elements[i + 1]) {
+                    alert('Array must be sorted for binary search! Please enter elements in ascending order.');
+                    return;
+                }
+            }
+
+            // Get search element
+            const searchInput = document.getElementById('searchElement').value;
+            if (searchInput === '') {
+                alert('Please enter element to search');
+                return;
+            }
+
+            searchElement = parseInt(searchInput);
+
+            // Reset search state
+            left = 0;
+            right = elements.length - 1;
+            mid = 0;
+            iterations = 0;
+            isSearching = true;
+            isPaused = false;
+
+            renderElements();
+            clearCodeHighlight();
+            hideSearchResult();
+            showRangeIndicators();
+
+            speak(`Starting binary search for ${searchElement} in sorted array with ${elements.length} elements`).then(() => {
+                performSearch();
+            });
+        }
+
+        // Render array elements
+        function renderElements() {
+            const container = document.getElementById('elements');
+            container.innerHTML = '';
+
+            elements.forEach((element, index) => {
+                const div = document.createElement('div');
+                div.className = 'element';
+                div.id = `element-${index}`;
+                
+                const valueDiv = document.createElement('div');
+                valueDiv.className = 'element-value';
+                valueDiv.textContent = element;
+                
+                const indexDiv = document.createElement('div');
+                indexDiv.className = 'element-index';
+                indexDiv.textContent = index;
+                
+                div.appendChild(valueDiv);
+                div.appendChild(indexDiv);
+                container.appendChild(div);
+            });
+        }
+
+        // Show range indicators
+        function showRangeIndicators() {
+            document.getElementById('rangeIndicators').style.display = 'flex';
+        }
+
+        // Update range indicators
+        function updateRangeIndicators() {
+            document.getElementById('leftValue').textContent = `${elements[left]} (${left})`;
+            document.getElementById('midValue').textContent = `${elements[mid]} (${mid})`;
+            document.getElementById('rightValue').textContent = `${elements[right]} (${right})`;
+        }
+
+        // Main Search Logic
+        async function performSearch() {
+            while (left <= right && isSearching && !isPaused) {
+                iterations++;
+                
+                // Clear previous highlights
+                clearElementHighlights();
+                
+                // Initialize/update bounds
+                highlightCode('l1');
+                await speak(`Iteration ${iterations}: Setting search bounds from index ${left} to ${right}`);
+                
+                // Check while condition
+                highlightCode('l2');
+                await speak(`Checking if left ${left} is less than or equal to right ${right}`);
+                
+                if (left > right) break;
+                
+                // Calculate mid
+                mid = Math.floor((left + right) / 2);
+                highlightCode('l3');
+                await speak(`Calculating mid point: (${left} + ${right}) divided by 2 equals ${mid}`);
+                
+                // Update visual indicators
+                updateRangeIndicators();
+                highlightBounds();
+                
+                await wait(searchSpeed / 2);
+                
+                // Compare with target
+                highlightCode('l4');
+                await speak(`Comparing element at mid position ${mid}: ${elements[mid]} with target ${searchElement}`);
+                
+                if (elements[mid] === searchElement) {
+                    // Element found
+                    highlightCode('l5');
+                    document.getElementById(`element-${mid}`).classList.add('found');
+                    await speak(`Element ${searchElement} found at index ${mid}! Search completed in ${iterations} iterations.`);
+                    showSearchResult(true, mid);
+                    isSearching = false;
+                    return;
+                } else if (elements[mid] < searchElement) {
+                    // Search right half
+                    highlightCode('l6');
+                    await speak(`${elements[mid]} is less than ${searchElement}, so we search the right half`);
+                    
+                    // Eliminate left half
+                    for (let i = left; i <= mid; i++) {
+                        document.getElementById(`element-${i}`).classList.add('eliminated');
+                    }
+                    
+                    highlightCode('l7');
+                    left = mid + 1;
+                    await speak(`Setting new left bound to ${left}`);
+                } else {
+                    // Search left half
+                    highlightCode('l8');
+                    await speak(`${elements[mid]} is greater than ${searchElement}, so we search the left half`);
+                    
+                    // Eliminate right half
+                    for (let i = mid; i <= right; i++) {
+                        document.getElementById(`element-${i}`).classList.add('eliminated');
+                    }
+                    
+                    right = mid - 1;
+                    await speak(`Setting new right bound to ${right}`);
+                }
+                
+                await wait(searchSpeed);
+            }
+
+            if (isSearching) {
+                highlightCode('l9');
+                await speak(`Search bounds crossed. Element ${searchElement} not found in the array after ${iterations} iterations.`);
+                showSearchResult(false);
+                isSearching = false;
+            }
+        }
+
+        // Highlight search bounds
+        function highlightBounds() {
+            document.querySelectorAll('.element').forEach(el => {
+                el.classList.remove('left-bound', 'right-bound', 'mid');
+            });
+            
+            if (left < elements.length) {
+                document.getElementById(`element-${left}`).classList.add('left-bound');
+            }
+            if (right >= 0 && right < elements.length) {
+                document.getElementById(`element-${right}`).classList.add('right-bound');
+            }
+            if (mid >= 0 && mid < elements.length) {
+                document.getElementById(`element-${mid}`).classList.add('mid');
+            }
+        }
+
+        // Clear element highlights
+        function clearElementHighlights() {
+            document.querySelectorAll('.element').forEach(element => {
+                element.classList.remove('current', 'found', 'left-bound', 'right-bound', 'mid');
+            });
+        }
+
+        // Wait utility
+        function wait(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Highlight code line
+        function highlightCode(lineId) {
+            clearCodeHighlight();
+            document.getElementById(lineId)?.classList.add('highlight');
+        }
+
+        // Clear code highlighting
+        function clearCodeHighlight() {
+            document.querySelectorAll('.code div').forEach(div => {
+                div.classList.remove('highlight');
+            });
+        }
+
+        // Show search result
+        function showSearchResult(found, index = -1) {
+            const resultDiv = document.getElementById('searchResult');
+            resultDiv.style.display = 'block';
+
+            if (found) {
+                resultDiv.className = 'search-result found';
+                resultDiv.textContent = `✅ Element ${searchElement} found at index ${index}! (${iterations} iterations)`;
+            } else {
+                resultDiv.className = 'search-result not-found';
+                resultDiv.textContent = `❌ Element ${searchElement} not found in the array (${iterations} iterations)`;
+            }
+        }
+
+        // Hide search result
+        function hideSearchResult() {
+            document.getElementById('searchResult').style.display = 'none';
+            document.getElementById('rangeIndicators').style.display = 'none';
+        }
+
+        // Control functions
+        function pause() {
+            isPaused = true;
+            speak('Search paused');
+        }
+
+        function resume() {
+            if (!isSearching) return;
+            isPaused = false;
+            speak('Resuming search');
+            performSearch();
+        }
+
+        function reset() {
+            isSearching = false;
+            isPaused = false;
+            left = 0;
+            right = 0;
+            mid = 0;
+            iterations = 0;
+
+            document.querySelectorAll('.element').forEach(element => {
+                element.className = 'element';
+            });
+
+            clearCodeHighlight();
+            hideSearchResult();
+            speak('Search reset');
+        }
+
+        function toggleNarration() {
+            voiceEnabled = !voiceEnabled;
+            document.getElementById('voiceState').textContent = voiceEnabled ? 'ON' : 'OFF';
+            speak(voiceEnabled ? 'Voice narration enabled' : 'Voice narration disabled');
+        }
+
+        // Speed control
+        document.getElementById('speedControl').addEventListener('input', function () {
+            searchSpeed = 2100 - parseInt(this.value);
+        });
+
+        // Page navigation
+        function showTheory() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('theoryPage').classList.remove('hidden');
+            document.querySelector('.theory-button').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function showMain() {
+            document.getElementById('theoryPage').classList.add('hidden');
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.querySelector('.theory-button').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // PDF Download
+        async function downloadTheoryPDF() {
+            try {
+                const btn = document.querySelector('.download-button');
+                btn.disabled = true;
+                btn.innerHTML = '⏳ Generating PDF...';
+                
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                
+                const element = document.getElementById('theoryPage');
+                const backButton = document.querySelector('.back-button');
+                const originalDisplay = backButton.style.display;
+                backButton.style.display = 'none';
+                
+                const canvas = await html2canvas(element, {
+                    scale: 1,
+                    useCORS: true,
+                    allowTaint: true,
+                    scrollY: -window.scrollY
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 210;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                let heightLeft = imgHeight;
+                let position = 0;
+                const pageHeight = 297;
+                
+                doc.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    doc.addPage();
+                    doc.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                doc.save('Binary_Search_Theory.pdf');
+                backButton.style.display = originalDisplay;
+                btn.disabled = false;
+                btn.innerHTML = '📥 Download Theory PDF';
+                
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('Error generating PDF. Please try again.');
+                const btn = document.querySelector('.download-button');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '📥 Download Theory PDF';
+                }
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function () {
+            initFloatingElements();
+            generateInputs();
+        });
+
+        // Cancel any running speech
+        window.addEventListener('beforeunload', function () {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger');
+            const navContainer = document.querySelector('.nav-container');
+            
+            if (navLinks.classList.contains('active') && 
+                !navContainer.contains(event.target)) {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // Prevent scroll when mobile menu is open
+        const navLinks = document.getElementById('navLinks');
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'class') {
+                    if (navLinks.classList.contains('active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+        });
+        
+        observer.observe(navLinks, { attributes: true });
+    </script>
+</body>
+</html>

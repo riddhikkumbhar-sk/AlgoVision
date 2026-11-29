@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selection Sort Visualizer - Responsive</title>
+  <link rel="stylesheet" href="./Assets/CSS/selection_sort.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+  <!-- Professional Background -->
+  <div class="animated-bg">
+    <div class="grid-pattern"></div>
+    <div class="floating-elements" id="codeElements"></div>
+  </div>
+
+  <!-- Theory Button -->
+  <button class="theory-button" onclick="showTheory()">📚 Theory</button>
+
+  <header>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">AlgoVision</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#algorithms">Algorithms</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="main-container">
+    <!-- Main Visualization Page -->
+    <div id="mainPage" class="page-content">
+      <h1 class="heading">Selection Sort with Voice</h1>
+
+      <!-- Input Section -->
+      <div class="input-section">
+        <div class="input-group">
+          <div class="input-row">
+            <label for="elementCount">How many elements do you want to sort?</label>
+            <input type="number" id="elementCount" placeholder="e.g., 5" min="1" max="10" value="5">
+            <button onclick="generateInputs()">Generate Inputs</button>
+          </div>
+
+          <div id="dynamicInputs" style="display: none;">
+            <div class="input-row" style="flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+              <span style="width: 100%; text-align: center; color: var(--text-secondary);">Enter the elements:</span>
+              <div id="numberInputs" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
+            </div>
+            <div class="input-row" style="margin-top: 15px;">
+              <button onclick="startSorting()">Start Sorting</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualization Section -->
+      <div class="visualization-section">
+        <div id="bars"></div>
+      </div>
+
+      <!-- Code Section -->
+      <div class="code-section">
+        <div class="code">
+          <h2>ALGORITHM LOGIC</h2>
+          <div id="l1">for i = 0 to n-1</div>
+          <div id="l2">&nbsp;&nbsp;min = i</div>
+          <div id="l3">&nbsp;&nbsp;for j = i+1 to n</div>
+          <div id="l4">&nbsp;&nbsp;&nbsp;&nbsp;if arr[j] &lt; arr[min]</div>
+          <div id="l5">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min = j</div>
+          <div id="l6">&nbsp;&nbsp;swap arr[i] and arr[min]</div>
+        </div>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls">
+        <button onclick="pause()">⏸ Pause</button>
+        <button onclick="resume()">▶ Play</button>
+        <button onclick="toggleNarration()">🔊 Narration: <span id="voiceState">ON</span></button>
+        <button onclick="reset()">🔁 Reset</button>
+      </div>
+    </div>
+
+    <!-- Theory Page -->
+    <div id="theoryPage" class="page-content hidden">
+      <button class="back-button" onclick="showMain()">← Back to Visualization</button>
+
+      <h1 class="heading">Selection Sort - Theory & Analysis</h1>
+
+      <!-- Overview Section -->
+      <div class="theory-section">
+        <h2>📖 Algorithm Overview</h2>
+        <button onclick="downloadTheoryPDF()" class="download-button">📥 Download Theory PDF</button>
+        <p>Selection Sort is one of the simplest sorting algorithms to understand and implement. It works by repeatedly finding the minimum element from the unsorted portion of the array and placing it at the beginning of the sorted portion.</p>
+
+        <p>The algorithm divides the input array into two parts: a sorted subarray which is built up from left to right at the front of the array, and a subarray of the remaining unsorted elements that occupy the rest of the array.</p>
+
+        <h3>Key Characteristics:</h3>
+        <p>• <strong>In-place:</strong> Selection sort operates directly on the input array with only O(1) extra memory space</p>
+        <p>• <strong>Not stable:</strong> Equal elements may not maintain their relative order</p>
+        <p>• <strong>Not adaptive:</strong> Performance doesn't improve with partially sorted input</p>
+        <p>• <strong>Simple implementation:</strong> Easy to understand and code</p>
+      </div>
+
+      <!-- Algorithm Section -->
+      <div class="theory-section">
+        <h2>🔧 Detailed Algorithm</h2>
+        <h3>Step-by-Step Process:</h3>
+        <p><strong>Step 1:</strong> Start with the first element as the current position</p>
+        <p><strong>Step 2:</strong> Find the minimum element in the remaining unsorted array</p>
+        <p><strong>Step 3:</strong> Swap the minimum element with the element at current position</p>
+        <p><strong>Step 4:</strong> Move to the next position and repeat until array is sorted</p>
+      </div>
+
+      <!-- Time Complexity Section -->
+      <div class="theory-section">
+        <h2>⏱️ Time & Space Complexity Analysis</h2>
+
+        <div class="table-wrapper">
+          <table class="complexity-table">
+            <tr>
+              <th>Case</th>
+              <th>Time Complexity</th>
+              <th>Space Complexity</th>
+              <th>Explanation</th>
+            </tr>
+            <tr>
+              <td class="best">Best Case</td>
+              <td class="best">O(n²)</td>
+              <td rowspan="3">O(1)</td>
+              <td>Array is already sorted</td>
+            </tr>
+            <tr>
+              <td class="average">Average Case</td>
+              <td class="average">O(n²)</td>
+              <td>Random order elements</td>
+            </tr>
+            <tr>
+              <td class="worst">Worst Case</td>
+              <td class="worst">O(n²)</td>
+              <td>Array sorted in reverse order</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Detailed Analysis:</h3>
+        <p><strong>Time Complexity:</strong> O(n²) in all cases because the algorithm performs (n-1) + (n-2) + ... + 1 = n(n-1)/2 comparisons regardless of input order.</p>
+        <p><strong>Space Complexity:</strong> O(1) as it sorts the array in-place, using only a constant amount of additional memory for variables like min, i, j.</p>
+        <p><strong>Number of Swaps:</strong> At most O(n) swaps, which is better than Bubble Sort that can make O(n²) swaps.</p>
+      </div>
+
+      <!-- Flowchart Section -->
+      <div class="theory-section">
+        <h2>📊 Algorithm Flowchart</h2>
+        <div class="flowchart-container">
+          <img src="./Assets/Image/selction_sort_flowchart.png" class="flow_chart_image" alt="Selection Sort Flowchart">
+        </div>
+      </div>
+
+      <!-- Advantages & Disadvantages -->
+      <div class="theory-section">
+        <h2>⚖️ Advantages & Disadvantages</h2>
+
+        <h3>✅ Advantages:</h3>
+        <p>• <strong>Simple Implementation:</strong> Easy to understand and code</p>
+        <p>• <strong>In-place Sorting:</strong> Requires only O(1) extra memory space</p>
+        <p>• <strong>Minimum Swaps:</strong> Makes at most n-1 swaps</p>
+        <p>• <strong>Performance on Small Arrays:</strong> Good for small datasets</p>
+        <p>• <strong>No Additional Data Structures:</strong> Works directly on the input array</p>
+
+        <h3>❌ Disadvantages:</h3>
+        <p>• <strong>Poor Time Complexity:</strong> O(n²) in all cases, inefficient for large datasets</p>
+        <p>• <strong>Not Stable:</strong> May change the relative order of equal elements</p>
+        <p>• <strong>Not Adaptive:</strong> Doesn't perform better on partially sorted arrays</p>
+        <p>• <strong>Many Comparisons:</strong> Always performs n(n-1)/2 comparisons</p>
+      </div>
+
+      <!-- Implementation Code -->
+      <div class="theory-section-code">
+        <h2>💻 Implementation Code</h2>
+
+        <h3>Python Implementation:</h3>
+        <div class="algorithm-code-python">
+          <pre class="code">
+# Selection Sort in Python (same logic as C/Java version)
+
+# Input size of array
+n = int(input("Enter the size of array: "))
+
+# Input array elements
+a = []
+print("Enter the array elements:")
+for i in range(n):
+    a.append(int(input()))
+
+# Selection Sort logic
+for i in range(n - 1):
+    min_index = i
+    for j in range(i + 1, n):
+        if a[j] less than a[min_index]:
+            min_index = j
+    # Swap elements
+    a[i], a[min_index] = a[min_index], a[i]
+
+# Output sorted array
+print("Sorted array elements:")
+for i in range(n):
+    print(a[i], end=' ')
+          </pre>
+        </div>
+
+        <h3>Java Implementation:</h3>
+        <div class="algorithm-code">
+          <pre class="code">
+import java.util.Scanner;
+
+public class SelectionSort {
+    public static void main(String[] args) {
+        int i, j, n, temp, minIndex;
+        int[] a = new int[20];
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the size of array: ");
+        n = sc.nextInt();
+
+        System.out.print("Enter the array elements: ");
+        for (i = 0; i less than n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        for (i = 0; i less than n - 1; i++) {
+            minIndex = i;
+
+            for (j = i + 1; j less than n; j++) {
+                if (a[j] less than a[minIndex]) {
+                    minIndex = j;
+                }
+            }
+
+            temp = a[i];
+            a[i] = a[minIndex];
+            a[minIndex] = temp;
+        }
+
+        System.out.print("Sorted array elements: ");
+        for (i = 0; i less than n; i++) {
+            System.out.print(a[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+          </pre>
+        </div>
+
+        <h3>C++ Implementation:</h3>
+        <div class="algorithm-code">
+          <pre class="code">
+#include <conio.h>
+#include <stdio.h>
+
+int main()
+{
+    int i, j, a[20], n, temp, min;
+    printf("Enter a size of array :");
+    scanf("%d", &n);
+    printf("Enter a array elements :");
+    for (i = 0; i less than n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+    for (i = 0; i less than n-1; i++)
+    {
+        min = a[i];
+
+        for (j = i + 1; j less than n; j++)
+        {
+            if (a[j] less than a[min])
+            {
+                min = j;
+            }
+        }
+
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
+    }
+
+    printf("sORTED ARRAY ELEMENTS :");
+    for (i = 0; i less than n; i++)
+    {
+        printf("%d", a[i]);
+    }
+    getch();
+    return 0;
+}
+          </pre>
+        </div>
+      </div>
+
+      <!-- Comparison with Other Algorithms -->
+      <div class="theory-section">
+        <h2>📊 Comparison with Other Sorting Algorithms</h2>
+
+        <div class="table-wrapper">
+          <table class="complexity-table">
+            <tr>
+              <th>Algorithm</th>
+              <th>Best Case</th>
+              <th>Average Case</th>
+              <th>Worst Case</th>
+              <th>Space</th>
+              <th>Stable</th>
+            </tr>
+            <tr>
+              <td><strong>Selection Sort</strong></td>
+              <td class="worst">O(n²)</td>
+              <td class="worst">O(n²)</td>
+              <td class="worst">O(n²)</td>
+              <td class="best">O(1)</td>
+              <td class="worst">No</td>
+            </tr>
+            <tr>
+              <td>Bubble Sort</td>
+              <td class="best">O(n)</td>
+              <td class="worst">O(n²)</td>
+              <td class="worst">O(n²)</td>
+              <td class="best">O(1)</td>
+              <td class="best">Yes</td>
+            </tr>
+            <tr>
+              <td>Insertion Sort</td>
+              <td class="best">O(n)</td>
+              <td class="worst">O(n²)</td>
+              <td class="worst">O(n²)</td>
+              <td class="best">O(1)</td>
+              <td class="best">Yes</td>
+            </tr>
+            <tr>
+              <td>Merge Sort</td>
+              <td class="best">O(n log n)</td>
+              <td class="best">O(n log n)</td>
+              <td class="best">O(n log n)</td>
+              <td class="average">O(n)</td>
+              <td class="best">Yes</td>
+            </tr>
+            <tr>
+              <td>Quick Sort</td>
+              <td class="best">O(n log n)</td>
+              <td class="best">O(n log n)</td>
+              <td class="worst">O(n²)</td>
+              <td class="average">O(log n)</td>
+              <td class="worst">No</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Applications -->
+      <div class="theory-section">
+        <h2>🎯 Applications & Use Cases</h2>
+
+        <h3>When to Use Selection Sort:</h3>
+        <p>• <strong>Educational Purposes:</strong> Great for teaching basic sorting concepts</p>
+        <p>• <strong>Small Datasets:</strong> Acceptable performance for arrays with fewer than 20-30 elements</p>
+        <p>• <strong>Memory Constrained Systems:</strong> When memory usage is critical (O(1) space)</p>
+        <p>• <strong>Minimize Write Operations:</strong> When cost of writing/swapping is high</p>
+        <p>• <strong>Simple Implementation Required:</strong> When code simplicity is more important than efficiency</p>
+
+        <h3>Real-world Applications:</h3>
+        <p>• <strong>Embedded Systems:</strong> Simple microcontroller applications with limited memory</p>
+        <p>• <strong>Database Systems:</strong> Sorting small result sets in database queries</p>
+        <p>• <strong>Game Development:</strong> Sorting small lists like high scores or inventory items</p>
+        <p>• <strong>Educational Software:</strong> Teaching sorting algorithms and algorithmic thinking</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="social-links">
+      <a href="#" aria-label="GitHub">🐱</a>
+      <a href="#" aria-label="LinkedIn">💼</a>
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="YouTube">📺</a>
+    </div>
+    <p class="copyright">© 2025 AlgoVision. All rights reserved.</p>
+  </footer>
+
+  <script src="./Assets/JS/selection_sort.js"></script>
+  <script>
+    // Mobile menu toggle function
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

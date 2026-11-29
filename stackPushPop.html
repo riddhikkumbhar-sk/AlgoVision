@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack Operations Visualization</title>
+<link rel="stylesheet" href="./Assets/CSS/stackPushPop.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Professional Background -->
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Theory Button -->
+    <button class="theory-button" onclick="showTheory()">📚 Theory</button>
+
+    <header>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">AlgoVision</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <!-- Main Visualization Page -->
+        <div id="mainPage" class="page-content">
+            <h1 class="heading">Stack Operations with Voice</h1>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <div class="input-row">
+                        <label for="elementInput">Enter element to push:</label>
+                        <input type="text" id="elementInput" placeholder="e.g., 42, Hello, A" maxlength="15">
+                        <button class="push-btn" onclick="pushElement()">📤 Push</button>
+                        <button class="pop-btn" onclick="popElement()">📥 Pop</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <div class="stack-info">
+                    <div class="info-item">
+                        <div class="info-label">Stack Size</div>
+                        <div class="info-value" id="stackSize">0</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Top Element</div>
+                        <div class="info-value" id="topElement">Empty</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Operations</div>
+                        <div class="info-value" id="operationCount">0</div>
+                    </div>
+                </div>
+
+                <div class="stack-container" id="stackContainer">
+                    <div class="stack-base"></div>
+                </div>
+            </div>
+
+            <!-- Code Section -->
+            <div class="code-section">
+                <div class="code">
+                    <h2>STACK OPERATIONS ALGORITHM</h2>
+                    <div id="l1">Initialize: top = -1, stack = []</div>
+                    <div id="l2">PUSH Operation:</div>
+                    <div id="l3">&nbsp;&nbsp;if stack is full: overflow</div>
+                    <div id="l4">&nbsp;&nbsp;else: stack[++top] = element</div>
+                    <div id="l5">POP Operation:</div>
+                    <div id="l6">&nbsp;&nbsp;if stack is empty: underflow</div>
+                    <div id="l7">&nbsp;&nbsp;else: return stack[top--]</div>
+                    <div id="l8">PEEK: return stack[top]</div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls">
+               
+                <button onclick="toggleNarration()">🔊 Voice: <span id="voiceState">ON</span></button>
+                <button onclick="clearStack()">🗑️ Clear Stack</button>
+                <button onclick="fillDemo()">🎯 Demo</button>
+            </div>
+        </div>
+
+        <!-- Theory Page -->
+        <div id="theoryPage" class="page-content hidden">
+            <button class="back-button" onclick="showMain()">← Back to Visualization</button>
+
+            <h1 class="heading">Stack Data Structure - Theory & Analysis</h1>
+             <div class="theory-section">
+    <h2>📖 Algorithm Overview</h2>
+    <button onclick="downloadTheoryPDF()" class="download-button">📥 Download Theory PDF</button>
+    <!-- rest of your content -->
+</div>
+
+            <!-- Overview Section -->
+            <div class="theory-section">
+                <h2>📖 Stack Overview</h2>
+                <p>A Stack is a linear data structure that follows the Last In First Out (LIFO) principle. Elements are added and removed from the same end, called the "top" of the stack. Think of it like a stack of plates - you can only add or remove plates from the top.</p>
+
+                <p>The stack operates with two primary operations: Push (to add an element) and Pop (to remove an element). Additional operations include Peek/Top (to view the top element without removing it) and isEmpty (to check if the stack is empty).</p>
+
+                <h3>Key Characteristics:</h3>
+                <p>• <strong>LIFO Structure:</strong> Last In, First Out - newest element is removed first</p>
+                <p>• <strong>Single Access Point:</strong> All operations happen at the top</p>
+                <p>• <strong>Dynamic Size:</strong> Can grow and shrink during runtime</p>
+                <p>• <strong>Efficient Operations:</strong> O(1) time complexity for basic operations</p>
+            </div>
+
+            <!-- Operations Section -->
+            <div class="theory-section">
+                <h2>🔧 Stack Operations</h2>
+
+                <h3>1. Push Operation:</h3>
+                <p><strong>Purpose:</strong> Add an element to the top of the stack</p>
+                <p><strong>Process:</strong></p>
+                <p>&nbsp;&nbsp;• Check if stack has space (avoid overflow)</p>
+                <p>&nbsp;&nbsp;• Increment the top pointer</p>
+                <p>&nbsp;&nbsp;• Insert the new element at the top position</p>
+                <p>&nbsp;&nbsp;• Update stack size</p>
+
+                <h3>2. Pop Operation:</h3>
+                <p><strong>Purpose:</strong> Remove and return the top element from the stack</p>
+                <p><strong>Process:</strong></p>
+                <p>&nbsp;&nbsp;• Check if stack is not empty (avoid underflow)</p>
+                <p>&nbsp;&nbsp;• Store the top element to return</p>
+                <p>&nbsp;&nbsp;• Decrement the top pointer</p>
+                <p>&nbsp;&nbsp;• Return the stored element</p>
+
+                <h3>3. Peek/Top Operation:</h3>
+                <p><strong>Purpose:</strong> View the top element without removing it</p>
+                <p><strong>Process:</strong> Return stack[top] without modifying the stack</p>
+
+                <h3>4. isEmpty Operation:</h3>
+                <p><strong>Purpose:</strong> Check if the stack contains any elements</p>
+                <p><strong>Process:</strong> Return true if top == -1, false otherwise</p>
+            </div>
+
+            <!-- Time Complexity Section -->
+            <div class="theory-section">
+                <h2>⏱️ Time & Space Complexity Analysis</h2>
+
+                <table class="complexity-table">
+                    <tr>
+                        <th>Operation</th>
+                        <th>Time Complexity</th>
+                        <th>Space Complexity</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Push</td>
+                        <td>O(1)</td>
+                        <td>O(1)</td>
+                        <td>Direct insertion at top</td>
+                    </tr>
+                    <tr>
+                        <td>Pop</td>
+                        <td>O(1)</td>
+                        <td>O(1)</td>
+                        <td>Direct removal from top</td>
+                    </tr>
+                    <tr>
+                        <td>Peek/Top</td>
+                        <td>O(1)</td>
+                        <td>O(1)</td>
+                        <td>Direct access to top element</td>
+                    </tr>
+                    <tr>
+                        <td>isEmpty</td>
+                        <td>O(1)</td>
+                        <td>O(1)</td>
+                        <td>Simple condition check</td>
+                    </tr>
+                </table>
+
+                <h3>Overall Space Complexity:</h3>
+                <p><strong>Array Implementation:</strong> O(n) where n is the maximum stack size</p>
+                <p><strong>Linked List Implementation:</strong> O(n) where n is the number of elements</p>
+            </div>
+
+            <!-- Implementation Code -->
+            <div class="theory-section">
+                <h2>💻 Implementation Code</h2>
+
+                <h3>Python Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre>
+class Stack:
+    def __init__(self, max_size=100):
+        self.stack = []
+        self.max_size = max_size
+        self.top = -1
+    
+    def push(self, element):
+        """Add element to top of stack"""
+        if self.is_full():
+            raise OverflowError("Stack Overflow: Cannot push to full stack")
+        
+        self.stack.append(element)
+        self.top += 1
+        return True
+    
+    def pop(self):
+        """Remove and return top element"""
+        if self.is_empty():
+            raise IndexError("Stack Underflow: Cannot pop from empty stack")
+        
+        element = self.stack.pop()
+        self.top -= 1
+        return element
+    
+    def peek(self):
+        """Return top element without removing it"""
+        if self.is_empty():
+            raise IndexError("Stack is empty")
+        return self.stack[self.top]
+    
+    def is_empty(self):
+        """Check if stack is empty"""
+        return self.top == -1
+    
+    def is_full(self):
+        """Check if stack is full"""
+        return len(self.stack) >= self.max_size
+    
+    def size(self):
+        """Return current stack size"""
+        return self.top + 1
+    
+    def display(self):
+        """Display stack contents"""
+        if self.is_empty():
+            print("Stack is empty")
+        else:
+            print("Stack:", self.stack)
+
+# Example usage
+stack = Stack()
+
+# Push operations
+stack.push(10)
+stack.push(20)
+stack.push(30)
+
+print(f"Top element: {stack.peek()}")  # Output: 30
+print(f"Stack size: {stack.size()}")   # Output: 3
+
+# Pop operations
+popped = stack.pop()  # Returns 30
+print(f"Popped element: {popped}")     # Output: 30
+print(f"New top: {stack.peek()}")      # Output: 20
+                    </pre>
+                </div>
+
+                <h3>JavaScript Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre>
+class Stack {
+    constructor(maxSize = 100) {
+        this.stack = [];
+        this.maxSize = maxSize;
+        this.top = -1;
+    }
+    
+    push(element) {
+        // Add element to top of stack
+        if (this.isFull()) {
+            throw new Error("Stack Overflow: Cannot push to full stack");
+        }
+        
+        this.stack.push(element);
+        this.top++;
+        return true;
+    }
+    
+    pop() {
+        // Remove and return top element
+        if (this.isEmpty()) {
+            throw new Error("Stack Underflow: Cannot pop from empty stack");
+        }
+        
+        const element = this.stack.pop();
+        this.top--;
+        return element;
+    }
+    
+    peek() {
+        // Return top element without removing it
+        if (this.isEmpty()) {
+            throw new Error("Stack is empty");
+        }
+        return this.stack[this.top];
+    }
+    
+    isEmpty() {
+        // Check if stack is empty
+        return this.top === -1;
+    }
+    
+    isFull() {
+        // Check if stack is full
+        return this.stack.length >= this.maxSize;
+    }
+    
+    size() {
+        // Return current stack size
+        return this.top + 1;
+    }
+    
+    display() {
+        // Display stack contents
+        if (this.isEmpty()) {
+            console.log("Stack is empty");
+        } else {
+            console.log("Stack:", this.stack);
+        }
+    }
+}
+
+// Example usage
+const stack = new Stack();
+
+// Push operations
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+console.log(`Top element: ${stack.peek()}`); // Output: 30
+console.log(`Stack size: ${stack.size()}`);  // Output: 3
+
+// Pop operations
+const popped = stack.pop(); // Returns 30
+console.log(`Popped element: ${popped}`);    // Output: 30
+console.log(`New top: ${stack.peek()}`);     // Output: 20
+                    </pre>
+                </div>
+
+                <h3>C++ Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;stdexcept&gt;
+
+template&lt;typename T&gt;
+class Stack {
+private:
+    std::vector&lt;T&gt; stack;
+    int top;
+    int maxSize;
+
+public:
+    Stack(int size = 100) : maxSize(size), top(-1) {
+        stack.reserve(maxSize);
+    }
+    
+    void push(const T& element) {
+        // Add element to top of stack
+        if (isFull()) {
+            throw std::overflow_error("Stack Overflow: Cannot push to full stack");
+        }
+        
+        stack.push_back(element);
+        top++;
+    }
+    
+    T pop() {
+        // Remove and return top element
+        if (isEmpty()) {
+            throw std::underflow_error("Stack Underflow: Cannot pop from empty stack");
+        }
+        
+        T element = stack.back();
+        stack.pop_back();
+        top--;
+        return element;
+    }
+    
+    T peek() const {
+        // Return top element without removing it
+        if (isEmpty()) {
+            throw std::runtime_error("Stack is empty");
+        }
+        return stack[top];
+    }
+    
+    bool isEmpty() const {
+        // Check if stack is empty
+        return top == -1;
+    }
+    
+    bool isFull() const {
+        // Check if stack is full
+        return static_cast&lt;int&gt;(stack.size()) >= maxSize;
+    }
+    
+    int size() const {
+        // Return current stack size
+        return top + 1;
+    }
+    
+    void display() const {
+        // Display stack contents
+        if (isEmpty()) {
+            std::cout &lt;&lt; "Stack is empty" &lt;&lt; std::endl;
+        } else {
+            std::cout &lt;&lt; "Stack: ";
+            for (const auto& element : stack) {
+                std::cout &lt;&lt; element &lt;&lt; " ";
+            }
+            std::cout &lt;&lt; std::endl;
+        }
+    }
+};
+
+int main() {
+    Stack&lt;int&gt; stack;
+    
+    // Push operations
+    stack.push(10);
+    stack.push(20);
+    stack.push(30);
+    
+    std::cout &lt;&lt; "Top element: " &lt;&lt; stack.peek() &lt;&lt; std::endl;  // Output: 30
+    std::cout &lt;&lt; "Stack size: " &lt;&lt; stack.size() &lt;&lt; std::endl;   // Output: 3
+    
+    // Pop operations
+    int popped = stack.pop(); // Returns 30
+    std::cout &lt;&lt; "Popped element: " &lt;&lt; popped &lt;&lt; std::endl;     // Output: 30
+    std::cout &lt;&lt; "New top: " &lt;&lt; stack.peek() &lt;&lt; std::endl;      // Output: 20
+    
+    return 0;
+}
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Applications Section -->
+            <div class="theory-section">
+                <h2>🚀 Real-World Applications</h2>
+
+                <h3>Programming & Computer Science:</h3>
+                <p>• <strong>Function Call Management:</strong> Call stack tracks function calls and returns</p>
+                <p>• <strong>Expression Evaluation:</strong> Converting infix to postfix, evaluating expressions</p>
+                <p>• <strong>Syntax Parsing:</strong> Matching parentheses, brackets, and braces</p>
+                <p>• <strong>Undo Operations:</strong> Text editors, image editors, IDEs</p>
+                <p>• <strong>Browser History:</strong> Back button functionality</p>
+                <p>• <strong>Memory Management:</strong> Stack frame allocation in programs</p>
+
+                <h3>System Applications:</h3>
+                <p>• <strong>Operating Systems:</strong> Process scheduling, interrupt handling</p>
+                <p>• <strong>Compilers:</strong> Recursive descent parsing, symbol table management</p>
+                <p>• <strong>JVM/Runtime:</strong> Method invocation stack, exception handling</p>
+                <p>• <strong>Database Systems:</strong> Query processing, transaction rollback</p>
+
+                <h3>Algorithm Applications:</h3>
+                <p>• <strong>Tree Traversal:</strong> Depth-First Search (DFS) implementation</p>
+                <p>• <strong>Graph Algorithms:</strong> Topological sorting, pathfinding</p>
+                <p>• <strong>Backtracking:</strong> N-Queens, Sudoku solver, maze solving</p>
+                <p>• <strong>Dynamic Programming:</strong> Memoization with recursion</p>
+            </div>
+
+            <!-- Advantages & Disadvantages -->
+            <div class="theory-section">
+                <h2>⚖️ Advantages & Disadvantages</h2>
+
+                <h3>✅ Advantages:</h3>
+                <p>• <strong>Simple Implementation:</strong> Easy to understand and implement</p>
+                <p>• <strong>Efficient Operations:</strong> O(1) time complexity for all basic operations</p>
+                <p>• <strong>Memory Efficient:</strong> No extra pointers needed (array implementation)</p>
+                <p>• <strong>Natural Recursion Support:</strong> Perfect for recursive algorithms</p>
+                <p>• <strong>Automatic Memory Management:</strong> LIFO ensures proper cleanup</p>
+                <p>• <strong>Cache Friendly:</strong> Sequential memory access pattern</p>
+
+                <h3>❌ Disadvantages:</h3>
+                <p>• <strong>Limited Access:</strong> Can only access the top element</p>
+                <p>• <strong>Fixed Size:</strong> Array implementation has size limitations</p>
+                <p>• <strong>No Random Access:</strong> Cannot access middle elements directly</p>
+                <p>• <strong>Overflow/Underflow:</strong> Risk of stack overflow or underflow errors</p>
+                <p>• <strong>Sequential Operations:</strong> Must pop elements to access lower ones</p>
+            </div>
+
+            <!-- Stack vs Other Data Structures -->
+            <div class="theory-section">
+                <h2>🔄 Stack vs Other Data Structures</h2>
+
+                <table class="complexity-table">
+                    <tr>
+                        <th>Data Structure</th>
+                        <th>Access</th>
+                        <th>Search</th>
+                        <th>Insertion</th>
+                        <th>Deletion</th>
+                        <th>Use Case</th>
+                    </tr>
+                    <tr>
+                        <td>Stack</td>
+                        <td>O(1) top only</td>
+                        <td>O(n)</td>
+                        <td>O(1) push</td>
+                        <td>O(1) pop</td>
+                        <td>LIFO operations</td>
+                    </tr>
+                    <tr>
+                        <td>Queue</td>
+                        <td>O(1) front/rear</td>
+                        <td>O(n)</td>
+                        <td>O(1) enqueue</td>
+                        <td>O(1) dequeue</td>
+                        <td>FIFO operations</td>
+                    </tr>
+                    <tr>
+                        <td>Array</td>
+                        <td>O(1) by index</td>
+                        <td>O(n)</td>
+                        <td>O(n) middle</td>
+                        <td>O(n) middle</td>
+                        <td>Random access</td>
+                    </tr>
+                    <tr>
+                        <td>Linked List</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>O(1) beginning</td>
+                        <td>O(1) beginning</td>
+                        <td>Dynamic size</td>
+                    </tr>
+                </table>
+
+                <h3>When to Use Stack:</h3>
+                <p>• Need LIFO (Last In, First Out) behavior</p>
+                <p>• Implementing recursive algorithms iteratively</p>
+                <p>• Managing function calls and returns</p>
+                <p>• Undo/Redo functionality required</p>
+                <p>• Expression evaluation and syntax parsing</p>
+                <p>• Backtracking algorithms</p>
+            </div>
+
+            <!-- Mathematical Analysis -->
+            <div class="theory-section">
+                <h2>🧮 Mathematical Analysis</h2>
+
+                <h3>Space Complexity Analysis:</h3>
+                <p>For n elements in the stack:</p>
+                <p>• <strong>Array Implementation:</strong> O(n) space for storing elements</p>
+                <p>• <strong>Linked List Implementation:</strong> O(n) space + O(n) for pointers</p>
+                <p>• <strong>Auxiliary Space:</strong> O(1) for variables (top pointer, size, etc.)</p>
+
+                <h3>Operations Count:</h3>
+                <p>For a sequence of m operations on a stack:</p>
+                <p>• Total time complexity: O(m) - each operation is O(1)</p>
+                <p>• Amortized analysis: O(1) per operation</p>
+                <p>• Best case: All operations complete in constant time</p>
+                <p>• Worst case: Same as best case for basic operations</p>
+
+                <h3>Memory Usage:</h3>
+                <p>• <strong>Static Array:</strong> Fixed memory allocation = size × element_size</p>
+                <p>• <strong>Dynamic Array:</strong> Memory grows/shrinks based on usage</p>
+                <p>• <strong>Linked List:</strong> Memory = n × (element_size + pointer_size)</p>
+            </div>
+
+            <!-- Stack Variants -->
+            <div class="theory-section">
+                <h2>🔧 Stack Variants & Extensions</h2>
+
+                <h3>1. Min/Max Stack:</h3>
+                <p>Maintains minimum/maximum element along with regular operations</p>
+                <p>• Additional O(1) getMin()/getMax() operations</p>
+                <p>• Uses auxiliary stack to track min/max values</p>
+
+                <h3>2. Double-Ended Stack (Deque):</h3>
+                <p>Allows push/pop operations from both ends</p>
+                <p>• More flexible than regular stack</p>
+                <p>• Can simulate both stack and queue behavior</p>
+
+                <h3>3. Dynamic Stack:</h3>
+                <p>Automatically resizes when full</p>
+                <p>• No fixed size limitation</p>
+                <p>• Amortized O(1) push operation</p>
+
+                <h3>4. Persistent Stack:</h3>
+                <p>Maintains history of all previous versions</p>
+                <p>• Useful for undo operations</p>
+                <p>• Immutable data structure</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 AlgoVision. Educational tool for algorithm visualization.</p>
+    </div>
+
+    <script src="./Assets/JS/stackPushPop.js"> </script>
+</body>
+</html>

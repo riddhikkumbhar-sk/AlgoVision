@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Achievement Certificate</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   /* Inter Font - Fallback to system fonts for better compatibility */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Professional Color Palette */
+            --primary-blue: #2563eb;
+            --secondary-blue: #1e40af;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #7c3aed;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            
+            /* Background Colors */
+            --dark-bg: #0f172a;
+            --darker-bg: #020617;
+            --card-bg: #1e293b;
+            --glass-bg: rgba(30, 41, 59, 0.8);
+            --section-bg: #1a202c;
+            
+            /* Text Colors */
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            
+            /* Border and Shadow */
+            --border-color: rgba(148, 163, 184, 0.2);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+            --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
+            
+            /* Spacing */
+            --section-padding: 8rem 0;
+            --container-padding: 0 2rem;
+            --border-radius: 1rem;
+            --border-radius-lg: 1.5rem;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Enhanced Background Animation */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, #1e293b 0%, #0f172a 50%, #020617 100%);
+            overflow: hidden;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: gridMove 60s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(80px, 80px); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .code-element {
+            position: absolute;
+            color: var(--accent-cyan);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            opacity: 0.3;
+            animation: floatCode 15s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes floatCode {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+        .section {
+            padding: var(--section-padding);
+        }
+
+        /* Enhanced Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            padding: 1.25rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+           .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .login-btn {
+            background: var(--gradient-primary) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4) !important;
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-button {
+            background: none;
+           cursor: pointer;
+            padding: 0;
+            height: 50px;
+            width:50px;
+            background: #00cc66;
+            margin-top: 10px;
+            border: 1px solid #00bfff;
+            border-radius: 1000px;
+            }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+    
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 120%;
+            background: var(--card-bg);
+            min-width: 140px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown-content a {
+            color: var(--text-primary);
+            padding: 1rem 1.25rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .profile-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+    /* Enhanced Certificate Styles */
+    .certificate-container {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      width: 100%;
+      margin-top: 120px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+    }
+
+    .certificate-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+      border: 8px solid transparent;
+      background-clip: padding-box;
+      border-radius: 30px;
+      padding: 60px 50px;
+      box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 50px rgba(103, 126, 234, 0.3);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: certificateEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+
+    /* Decorative border effect */
+    .certificate-card::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffd700);
+      background-size: 300% 300%;
+      border-radius: 35px;
+      z-index: -1;
+      animation: borderGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes certificateEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) rotateY(10deg) translateY(50px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg) translateY(0px);
+      }
+    }
+
+    /* Decorative corner ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, #ffd700 0%, #ffed4e 50%, transparent 70%);
+      opacity: 0.3;
+    }
+
+    .corner-ornament::before {
+      content: '✨';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    .corner-ornament.top-left {
+      top: -50px;
+      left: -50px;
+      border-radius: 0 0 100% 0;
+    }
+
+    .corner-ornament.top-right {
+      top: -50px;
+      right: -50px;
+      border-radius: 0 0 0 100%;
+    }
+
+    .corner-ornament.bottom-left {
+      bottom: -50px;
+      left: -50px;
+      border-radius: 0 100% 0 0;
+    }
+
+    .corner-ornament.bottom-right {
+      bottom: -50px;
+      right: -50px;
+      border-radius: 100% 0 0 0;
+    }
+
+    /* Trophy Animation */
+    .trophy-container {
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .trophy {
+      font-size: 5rem;
+      animation: trophyBounce 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 8px 16px rgba(255, 215, 0, 0.4));
+      position: relative;
+    }
+
+    .trophy::after {
+      content: '✨';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 1.5rem;
+      animation: sparkleRotate 3s linear infinite;
+    }
+
+    @keyframes trophyBounce {
+      0%, 20%, 50%, 80%, 100% { 
+        transform: translateY(0) scale(1); 
+      }
+      40% { 
+        transform: translateY(-15px) scale(1.05); 
+      }
+      60% { 
+        transform: translateY(-8px) scale(1.02); 
+      }
+    }
+
+    @keyframes sparkleRotate {
+      0% { transform: rotate(0deg) scale(1); opacity: 0.7; }
+      50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+      100% { transform: rotate(360deg) scale(1); opacity: 0.7; }
+    }
+
+    /* Typography */
+    .certificate-title {
+      font-size: 3.2rem;
+      background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      letter-spacing: -1px;
+    }
+
+    .certificate-subtitle {
+      font-size: 1.6rem;
+      color: #64748b;
+      margin-bottom: 40px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* User Information Card */
+    .user-info {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      box-shadow: 
+        0 10px 25px rgba(6, 182, 212, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .user-info::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #06b6d4, #0ea5e9, #06b6d4);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .user-details {
+      font-size: 1.3rem;
+      color: #334155;
+      margin: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+    }
+
+    .user-details:last-child {
+      border-bottom: none;
+    }
+
+    .user-details strong {
+      color: #0369a1;
+      font-weight: 700;
+    }
+
+    /* Score Display */
+    .score-container {
+      margin: 35px 0;
+      padding: 30px;
+      background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      box-shadow: 
+        0 15px 35px rgba(34, 197, 94, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .score-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #22c55e, #10b981, #22c55e);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+    }
+
+    .score-label {
+      color: #166534;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .score {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, #16a34a, #22c55e, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 8px rgba(34, 197, 94, 0.3);
+      animation: scoreGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes scoreGlow {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.2); }
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8, #1e40af);
+      color: white;
+      box-shadow: 
+        0 8px 25px rgba(59, 130, 246, 0.4),
+        0 4px 12px rgba(29, 78, 216, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 
+        0 15px 35px rgba(59, 130, 246, 0.5),
+        0 8px 20px rgba(29, 78, 216, 0.4);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669, #047857);
+      color: white;
+      box-shadow: 
+        0 8px 25px rgba(16, 185, 129, 0.4),
+        0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 
+        0 15px 35px rgba(16, 185, 129, 0.5),
+        0 8px 20px rgba(5, 150, 105, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    /* Email Status */
+    .email-status {
+      margin-top: 20px;
+      padding: 15px 25px;
+      border-radius: 15px;
+      font-weight: 600;
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .email-status.success {
+      background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+      color: #166534;
+      border: 2px solid #bbf7d0;
+    }
+
+    .email-status.error {
+      background: linear-gradient(135deg, #fef2f2, #fef7f7);
+      color: #dc2626;
+      border: 2px solid #fecaca;
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .certificate-container {
+        margin-left: 0;
+        padding: 10px;
+      }
+      
+      .certificate-card {
+        padding: 40px 25px;
+      }
+      
+      .certificate-title {
+        font-size: 2.5rem;
+      }
+      
+      .trophy {
+        font-size: 4rem;
+      }
+      
+      .user-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .score {
+        font-size: 2.8rem;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .animated-bg,
+      header,
+      .action-buttons {
+        display: none;
+      }
+      
+      body {
+        background: white;
+      }
+      
+      .certificate-card {
+        box-shadow: none;
+        border: 2px solid #333;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+    <!-- Professional Background -->
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-code"></i>
+                    AlgoVision
+                </a>
+                <ul class="nav-links">
+                    <li><a href="./frontPageUi.html">Home</a></li>
+                    <li><a href="#data-structures">Data Structures</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#exam-portal">Exam Portal</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li id="loginLink"><a href="./loginPage.html" class="login-btn">Login</a></li>
+                    <!-- Profile dropdown (hidden by default) -->
+                    <li id="userProfileContainer" style="display: none;">
+                        <div class="profile-dropdown">
+                            <button id="profileButton" class="profile-button">
+                                <img src="./Assets/Image/user-accounts-icon.png" style="width:30px;margin-top: 13px;">
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#" id="logoutButton">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+  <div class="certificate-container">
+    <div class="certificate-card">
+      <!-- Decorative corner ornaments -->
+      <div class="corner-ornament top-left"></div>
+      <div class="corner-ornament top-right"></div>
+      <div class="corner-ornament bottom-left"></div>
+      <div class="corner-ornament bottom-right"></div>
+
+      <div class="trophy-container">
+        <div class="trophy">🏆</div>
+      </div>
+      
+      <h1 class="certificate-title">Congratulations!</h1>
+      <h2 class="certificate-subtitle">Certificate of Excellence</h2>
+      
+      <div class="user-info">
+        <div class="user-details">
+          <span>🎓 <strong>Name:</strong></span>
+          <span id="username">Loading...</span>
+        </div>
+        <div class="user-details">
+          <span>📧 <strong>Email:</strong></span>
+          <span id="email">Loading...</span>
+        </div>
+        <div class="user-details">
+          <span>📅 <strong>Date:</strong></span>
+          <span id="certificateDate"></span>
+        </div>
+      </div>
+
+      <div class="score-container">
+        <div class="score-label">Your Outstanding Score</div>
+        <div class="score" id="score">0</div>
+        <div style="color: #166534; margin-top: 10px; font-weight: 500;">Points</div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" onclick="downloadCertificate()">
+          📄 Download Certificate
+        </button>
+        <button class="btn btn-success" id="emailBtn" onclick="sendEmail()">
+          📧 Email Certificate
+        </button>
+      </div>
+
+      <div class="email-status" id="emailStatus"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAI8YaQkHgUVlz6Q_bq2vhJFRTGY11Jqlk",
+      authDomain: "algovision-1911c.firebaseapp.com",
+      databaseURL: "https://algovision-1911c-default-rtdb.firebaseio.com",
+      projectId: "algovision-1911c",
+      storageBucket: "algovision-1911c.appspot.com",
+      messagingSenderId: "2763071993",
+      appId: "1:2763071993:web:7f1663feef29be76775d28"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentUserData = null;
+
+    // Set current date
+    document.getElementById('certificateDate').textContent = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const userRef = ref(db, 'users/' + user.uid);
+        get(userRef).then(snapshot => {
+          const data = snapshot.val();
+          currentUserData = data;
+          document.getElementById('username').textContent = data.username || 'User';
+          document.getElementById('email').textContent = data.email || 'Email not found';
+          document.getElementById('score').textContent = data.score || 0;
+        }).catch(error => {
+          console.error('Error fetching user data:', error);
+        });
+      } else {
+        alert("Please log in first.");
+        window.location.href = "loginPage.html";
+      }
+    });
+
+    // Global functions for buttons
+    window.downloadCertificate = function() {
+      // Create a clean version for printing
+      const originalButtons = document.querySelector('.action-buttons').style.display;
+      const originalStatus = document.querySelector('.email-status').style.display;
+      const originalHeader = document.querySelector('header').style.display;
+      
+      document.querySelector('.action-buttons').style.display = 'none';
+      document.querySelector('.email-status').style.display = 'none';
+      document.querySelector('header').style.display = 'none';
+      
+      window.print();
+      
+      // Restore after print
+      setTimeout(() => {
+        document.querySelector('.action-buttons').style.display = originalButtons;
+        document.querySelector('.email-status').style.display = originalStatus;
+        document.querySelector('header').style.display = originalHeader;
+      }, 100);
+    };
+
+    window.sendEmail = function() {
+      if (!currentUserData || !currentUserData.email) {
+        showEmailStatus('error', 'User email not found. Please try again.');
+        return;
+      }
+
+      const emailBtn = document.getElementById('emailBtn');
+      const originalContent = emailBtn.innerHTML;
+      
+      // Show loading state
+      emailBtn.innerHTML = '<div class="loading"></div> Sending...';
+      emailBtn.disabled = true;
+
+      // Create email content
+      const emailData = {
+        to_email: currentUserData.email,
+        to_name: currentUserData.username || 'User',
+        user_score: currentUserData.score || 0,
+        certificate_date: new Date().toLocaleDateString(),
+        message: `Congratulations ${currentUserData.username || 'User'}! 
+        
+Your achievement certificate is ready. You've scored ${currentUserData.score || 0} points!
+
+This certificate recognizes your outstanding performance and dedication.
+
+Best regards,
+AlgoVision Team`
+      };
+
+      // Simulate email sending (replace with actual email service)
+      setTimeout(() => {
+        showEmailStatus('success', `✅ Certificate sent successfully to ${currentUserData.email}!`);
+        
+        // You can integrate with EmailJS, Formspree, or your backend email service here
+        // Example EmailJS integration:
+        /*
+        emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+          to_email: currentUserData.email,
+          to_name: currentUserData.username,
+          user_score: currentUserData.score,
+          certificate_date: new Date().toLocaleDateString(),
+        }).then(() => {
+          showEmailStatus('success', `✅ Certificate sent successfully to ${currentUserData.email}!`);
+        }).catch(() => {
+          showEmailStatus('error', 'Failed to send email. Please try again.');
+        });
+        */
+        
+        // Restore button
+        emailBtn.innerHTML = originalContent;
+        emailBtn.disabled = false;
+      }, 2500);
+    };
+
+    function showEmailStatus(type, message) {
+      const statusDiv = document.getElementById('emailStatus');
+      statusDiv.className = `email-status ${type}`;
+      statusDiv.textContent = message;
+      statusDiv.style.display = 'block';
+      
+      // Hide after 5 seconds
+      setTimeout(() => {
+        statusDiv.style.display = 'none';
+      }, 5000);
+    }
+
+    // Add some interactive animations
+    document.querySelector('.certificate-card').addEventListener('mouseenter', function() {
+      this.style.transform = 'rotateY(2deg) rotateX(2deg) scale(1.02)';
+    });
+
+    document.querySelector('.certificate-card').addEventListener('mouseleave', function() {
+      this.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+
+    // Create floating code elements for background
+    function createFloatingElements() {
+      const codeElements = document.getElementById('codeElements');
+      const codeSnippets = [
+        'function()', 'console.log()', '{...}', 'if(true)', 'for(i=0)', 'while()', 'return;', 
+        'class{}', 'const x =', 'let y =', '() => {}', 'async', 'await', 'try{}catch{}'
+      ];
+
+      for (let i = 0; i < 15; i++) {
+        const element = document.createElement('div');
+        element.className = 'code-element';
+        element.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        element.style.left = Math.random() * 100 + '%';
+        element.style.animationDelay = Math.random() * 15 + 's';
+        element.style.animationDuration = (15 + Math.random() * 10) + 's';
+        codeElements.appendChild(element);
+      }
+    }
+
+    // Initialize floating elements
+    createFloatingElements();
+  }

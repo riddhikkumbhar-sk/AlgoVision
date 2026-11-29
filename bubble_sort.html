@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort Visualization</title>
+    <link rel="stylesheet" href="./Assets/CSS/bubble_sort.css">
+    <!-- Add these in your <head> section -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <!-- Professional Background -->
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Theory Button -->
+    <button class="theory-button" onclick="showTheory()">📚 Theory</button>
+
+    <header>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">AlgoVision</a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <!-- Main Visualization Page -->
+        <div id="mainPage" class="page-content">
+            <h1 class="heading">Bubble Sort Algorithm </h1>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <div class="input-row">
+                        <label for="elementCount">How many elements do you want to sort?</label>
+                        <input type="number" id="elementCount" placeholder="e.g., 5" min="1" max="10" value="5">
+                        <button onclick="generateInputs()">Generate Inputs</button>
+                    </div>
+
+                    <div id="dynamicInputs" style="display: none;">
+                        <div class="input-row" style="flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                            <span style="width: 100%; text-align: center; color: var(--text-secondary);">Enter the
+                                elements:</span>
+                            <div id="numberInputs"
+                                style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
+                        </div>
+                        <div class="input-row" style="margin-top: 15px;">
+                            <button onclick="startSorting()">Start Sorting</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <div id="bars"></div>
+            </div>
+
+            <!-- Code Section -->
+            <div class="code-section">
+                <div class="code">
+                    <h2>ALGORITHM LOGIC</h2>
+                    <div id="l1">for i = 0 to n-1</div>
+                    <div id="l2">&nbsp;&nbsp;for j = 0 to n-i-1</div>
+                    <div id="l3">&nbsp;&nbsp;&nbsp;&nbsp;if arr[j] > arr[j+1]</div>
+                    <div id="l4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap arr[j], arr[j+1]</div>
+
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls">
+                <button onclick="pause()">⏸ Pause</button>
+                <button onclick="resume()">▶ Play</button>
+
+                <button onclick="toggleNarration()">🔊 Narration: <span id="voiceState">ON</span></button>
+                <button onclick="reset()">🔁 Reset</button>
+            </div>
+        </div>
+
+        <!-- Theory Page -->
+        <div id="theoryPage" class="page-content hidden">
+            <button class="back-button" onclick="showMain()">← Back to Visualization</button>
+
+            <h1 class="heading">Bubble Sort - Theory & Analysis</h1>
+            <div class="theory-section">
+                <h2>📖 Algorithm Overview</h2>
+                <button onclick="downloadTheoryPDF()" class="download-button">📥 Download Theory PDF</button>
+                <!-- rest of your content -->
+            </div>
+
+            <!-- Overview Section -->
+            <div class="theory-section">
+                <h2>📖 Algorithm Overview</h2>
+                <p>Bubble Sort is a straightforward and intuitive sorting algorithm. It repeatedly steps through the
+                    list, compares adjacent elements, and swaps them if they are in the wrong order. This process is
+                    repeated until the array is completely sorted.</p>
+
+                <p>The algorithm gets its name because smaller elements "bubble" to the top of the list with each pass.
+                    After each iteration, the largest unsorted element is placed at its correct position at the end of
+                    the array.</p>
+
+
+                <h3>Key Characteristics:</h3>
+                <p>• <strong>In-place:</strong> Bubble Sort works directly on the input array and requires only O(1)
+                    extra memory</p>
+                <p>• <strong>Stable:</strong> Equal elements retain their original relative order</p>
+                <p>• <strong>Not adaptive (standard version):</strong> Doesn't take advantage of partially sorted data
+                    (unless optimized)</p>
+                <p>• <strong>Simple implementation:</strong> Very easy to implement and understand</p>
+
+            </div>
+
+            <!-- Algorithm Section -->
+            <div class="theory-section">
+                <h2>🔧 Detailed Algorithm</h2>
+
+                <h3>Step-by-Step Process:</h3>
+                <p><strong>Step 1:</strong> Start from the beginning of the array</p>
+                <p><strong>Step 2:</strong> Compare each pair of adjacent elements</p>
+                <p><strong>Step 3:</strong> Swap them if they are in the wrong order (i.e., the left element is greater
+                    than the right one)</p>
+                <p><strong>Step 4:</strong> Repeat the process for all elements, reducing the range with each pass</p>
+                <p><strong>Step 5:</strong> Continue until no more swaps are needed, indicating the array is sorted</p>
+
+            </div>
+
+            <!-- Time Complexity Section -->
+            <div class="theory-section">
+                <h2>⏱️ Time & Space Complexity Analysis</h2>
+
+                <table class="complexity-table">
+                    <tr>
+                        <th>Case</th>
+                        <th>Time Complexity</th>
+                        <th>Space Complexity</th>
+                        <th>Explanation</th>
+                    </tr>
+                    <tr>
+                        <td class="best">Best Case</td>
+                        <td class="best">O(n²)</td>
+                        <td rowspan="3">O(1)</td>
+                        <td>Even if the array is already sorted, standard Bubble Sort still makes all comparisons</td>
+                    </tr>
+                    <tr>
+                        <td class="average">Average Case</td>
+                        <td class="average">O(n²)</td>
+                        <td>Random order elements require multiple passes and swaps</td>
+                    </tr>
+                    <tr>
+                        <td class="worst">Worst Case</td>
+                        <td class="worst">O(n²)</td>
+                        <td>Completely reversed array requires maximum number of swaps</td>
+                    </tr>
+                </table>
+
+
+                <h3>Detailed Analysis:</h3>
+                <p><strong>Time Complexity:</strong> O(n²) in the average and worst cases due to (n-1) + (n-2) + ... + 1
+                    = n(n-1)/2 comparisons. The standard version does this regardless of input order.</p>
+
+                <p><strong>Space Complexity:</strong> O(1) since Bubble Sort is an in-place algorithm, using only a
+                    constant amount of extra memory for loop counters and temporary swap variables.</p>
+
+                <p><strong>Number of Swaps:</strong> Can be up to O(n²) in the worst case, as every adjacent pair might
+                    need swapping. This is more than Selection Sort, which makes at most O(n) swaps.</p>
+
+            </div>
+
+            <!-- Flowchart Section -->
+            <div class="theory-section">
+                <h2>📊 Algorithm Flowchart</h2>
+
+                <img src="./Assets/Image/selction_sort_flowchart.png" class="flow_chart_image">
+            </div>
+
+            <!-- Advantages & Disadvantages -->
+            <div class="theory-section">
+                <h2>⚖️ Advantages & Disadvantages</h2>
+
+                <h3>✅ Advantages:</h3>
+                <p>• <strong>Simple Implementation:</strong> Very easy to understand and code</p>
+                <p>• <strong>In-place Sorting:</strong> Requires only O(1) extra memory space</p>
+                <p>• <strong>Stable:</strong> Maintains the relative order of equal elements</p>
+                <p>• <strong>Detects Sorted Array:</strong> Can be optimized to stop early if no swaps occur</p>
+                <p>• <strong>Educational Value:</strong> Useful for teaching the basics of sorting</p>
+
+                <h3>❌ Disadvantages:</h3>
+                <p>• <strong>Poor Time Complexity:</strong> O(n²) in average and worst cases, inefficient for large
+                    datasets</p>
+                <p>• <strong>Too Many Swaps:</strong> Can make up to O(n²) swaps, increasing overhead</p>
+                <p>• <strong>Not Efficient:</strong> Slower than other basic algorithms like Insertion Sort on average
+                </p>
+                <p>• <strong>Redundant Comparisons:</strong> Performs unnecessary passes without optimization</p>
+
+            </div>
+
+            <!-- Implementation Code -->
+            <div class="theory-section-code">
+                <h2>💻 Implementation Code</h2>
+
+                <h3>Python Implementation:</h3>
+                <div class="algorithm-code-python">
+                    <pre class="code">
+# Bubble Sort in Python
+
+# Input size of array
+n = int(input("Enter the size of array: "))
+
+# Input array elements
+a = []
+print("Enter the array elements:")
+for i in range(n):
+    a.append(int(input()))
+
+# Bubble Sort logic
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if a[j] > a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]
+
+# Output sorted array
+print("Sorted array elements:")
+for i in range(n):
+    print(a[i], end=' ')
+        </pre>
+                </div>
+
+                <h3>Java Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+import java.util.Scanner;
+
+public class BubbleSort {
+    public static void main(String[] args) {
+        int i, j, n, temp;
+        int[] a = new int[20];
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the size of array: ");
+        n = sc.nextInt();
+
+        System.out.print("Enter the array elements: ");
+        for (i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        // Bubble Sort logic
+        for (i = 0; i < n - 1; i++) {
+            for (j = 0; j < n - i - 1; j++) {
+                if (a[j] > a[j + 1]) {
+                    temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+
+        System.out.print("Sorted array elements: ");
+        for (i = 0; i < n; i++) {
+            System.out.print(a[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+        </pre>
+                </div>
+
+                <h3>C++ Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int i, j, n, temp;
+    int a[20];
+
+    cout << "Enter the size of array: ";
+    cin >> n;
+
+    cout << "Enter the array elements: ";
+    for (i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    // Bubble Sort logic
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Sorted array elements: ";
+    for (i = 0; i < n; i++) {
+        cout << a[i] << " ";
+    }
+
+    return 0;
+}
+        </pre>
+                </div>
+            </div>
+
+
+
+            <!-- Comparison with Other Algorithms -->
+            <div class="theory-section">
+                <h2>📊 Comparison with Other Sorting Algorithms</h2>
+
+                <table class="complexity-table">
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Best Case</th>
+                        <th>Average Case</th>
+                        <th>Worst Case</th>
+                        <th>Space</th>
+                        <th>Stable</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Selection Sort</strong></td>
+                        <td class="worst">O(n²)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="best">O(1)</td>
+                        <td class="worst">No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bubble Sort</strong></td>
+                        <td class="best">O(n)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="best">O(1)</td>
+                        <td class="best">Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Insertion Sort</td>
+                        <td class="best">O(n)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="best">O(1)</td>
+                        <td class="best">Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Merge Sort</td>
+                        <td class="best">O(n log n)</td>
+                        <td class="best">O(n log n)</td>
+                        <td class="best">O(n log n)</td>
+                        <td class="average">O(n)</td>
+                        <td class="best">Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Quick Sort</td>
+                        <td class="best">O(n log n)</td>
+                        <td class="best">O(n log n)</td>
+                        <td class="worst">O(n²)</td>
+                        <td class="average">O(log n)</td>
+                        <td class="worst">No</td>
+                    </tr>
+                </table>
+            </div>
+
+
+            <!-- Applications -->
+            <div class="theory-section">
+                <h2>🎯 Applications & Use Cases</h2>
+
+                <h3>When to Use Bubble Sort:</h3>
+                <p>• <strong>Educational Purposes:</strong> Excellent for demonstrating how sorting algorithms work
+                    step-by-step</p>
+                <p>• <strong>Small Datasets:</strong> Suitable for arrays with a small number of elements</p>
+                <p>• <strong>Stability Required:</strong> When maintaining the order of equal elements matters</p>
+                <p>• <strong>Simple Logic Needed:</strong> Ideal when implementation simplicity is more important than
+                    performance</p>
+                <p>• <strong>Detecting Sorted Arrays:</strong> Optimized version stops early if array is already sorted
+                </p>
+
+                <h3>Real-world Applications:</h3>
+                <p>• <strong>Introductory Programming Courses:</strong> Used to teach fundamentals of loops and
+                    conditionals</p>
+                <p>• <strong>Animation & Visualization Tools:</strong> Great for visualizing sorting behavior in
+                    learning apps</p>
+                <p>• <strong>Very Small Data Tasks:</strong> Embedded or constrained environments with very small,
+                    fixed-size data</p>
+                <p>• <strong>Algorithm Analysis:</strong> Used in benchmarking or comparing algorithmic efficiency in
+                    theory</p>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="GitHub">🐱</a>
+            <a href="#" aria-label="LinkedIn">💼</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="YouTube">📺</a>
+        </div>
+        <p class="copyright">© 2025 AlgoVision. All rights reserved.</p>
+    </footer>
+    <script src="./Assets/JS/bubble_sort.js"></script>
+
+</body>
+
+</html>

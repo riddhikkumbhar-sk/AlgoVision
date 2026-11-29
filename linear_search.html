@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Search Algorithm - Responsive</title>
+    <link rel="stylesheet" href="./Assets/CSS/linear_search.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+     <!-- Professional Background -->
+  <div class="animated-bg">
+    <div class="grid-pattern"></div>
+    <div class="floating-elements" id="codeElements"></div>
+  </div>
+
+  <!-- Theory Button -->
+  <button class="theory-button" onclick="showTheory()">📚 Theory</button>
+
+  <header>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">AlgoVision</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#algorithms">Algorithms</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="main-container">
+    <!-- Main Visualization Page -->
+    <div id="mainPage" class="page-content">
+      <h1 class="heading">Linear Search Algorithm</h1>
+
+      <!-- Input Section -->
+      <div class="input-section">
+        <div class="input-group">
+          <div class="input-row">
+            <label for="elementCount">How many elements in the array?</label>
+            <input type="number" id="elementCount" placeholder="e.g., 7" min="1" max="10" value="7">
+            <button onclick="generateInputs()">Generate Inputs</button>
+          </div>
+
+          <div id="dynamicInputs" style="display: none;">
+            <div class="input-row" style="flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+              <span style="width: 100%; text-align: center; color: var(--text-secondary);">Enter the array elements:</span>
+              <div id="numberInputs" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
+            </div>
+            <div class="input-row" style="margin-top: 15px;">
+              <label for="searchElement">Element to search:</label>
+              <input type="number" id="searchElement" placeholder="e.g., 42">
+              <button onclick="startSearching()">Start Search</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualization Section -->
+      <div class="visualization-section">
+        <div id="elements"></div>
+        <div id="searchResult" class="search-result" style="display: none;"></div>
+      </div>
+
+      <!-- Code Section -->
+      <div class="code-section">
+        <div class="code">
+          <h2>ALGORITHM LOGIC</h2>
+          <div id="l1">for i = 0 to n-1</div>
+          <div id="l2">&nbsp;&nbsp;if arr[i] == target</div>
+          <div id="l3">&nbsp;&nbsp;&nbsp;&nbsp;return i</div>
+          <div id="l4">return -1 (not found)</div>
+        </div>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls">
+        <button onclick="pause()">⏸ Pause</button>
+        <button onclick="resume()">▶ Play</button>
+        <button onclick="toggleNarration()">🔊 Narration: <span id="voiceState">ON</span></button>
+        <button onclick="reset()">🔁 Reset</button>
+      </div>
+    </div>
+
+    <!-- Theory Page -->
+    <div id="theoryPage" class="page-content hidden">
+      <button class="back-button" onclick="showMain()">← Back to Visualization</button>
+
+      <h1 class="heading">Linear Search - Theory & Analysis</h1>
+      
+      <div class="theory-section">
+        <h2>📖 Algorithm Overview</h2>
+        <button onclick="downloadTheoryPDF()" class="download-button">📥 Download Theory PDF</button>
+        
+        <p>Linear Search, also known as Sequential Search, is the simplest searching algorithm. It works by examining each element in the array sequentially until the target element is found or the end of the array is reached.</p>
+
+        <p>The algorithm starts from the first element and compares each element with the target value. If a match is found, it returns the index of that element. If no match is found after checking all elements, it returns -1 or indicates that the element is not present.</p>
+
+        <h3>Key Characteristics:</h3>
+        <p>• <strong>Simple:</strong> Easiest searching algorithm to understand and implement</p>
+        <p>• <strong>Works on unsorted data:</strong> No need for data to be sorted beforehand</p>
+        <p>• <strong>Sequential access:</strong> Checks elements one by one from start to end</p>
+        <p>• <strong>Flexible:</strong> Works with any data type that supports comparison</p>
+      </div>
+
+      <!-- Algorithm Section -->
+      <div class="theory-section">
+        <h2>🔧 Detailed Algorithm</h2>
+
+        <h3>Step-by-Step Process:</h3>
+        <p><strong>Step 1:</strong> Start from the first element (index 0)</p>
+        <p><strong>Step 2:</strong> Compare current element with the target value</p>
+        <p><strong>Step 3:</strong> If match found, return the current index</p>
+        <p><strong>Step 4:</strong> If not found, move to next element</p>
+        <p><strong>Step 5:</strong> Repeat until element is found or array ends</p>
+        <p><strong>Step 6:</strong> If array ends without finding element, return -1</p>
+      </div>
+
+      <!-- Time Complexity Section -->
+      <div class="theory-section">
+        <h2>⏱️ Time & Space Complexity Analysis</h2>
+
+        <div class="table-wrapper">
+          <table class="complexity-table">
+            <tr>
+              <th>Case</th>
+              <th>Time Complexity</th>
+              <th>Space Complexity</th>
+              <th>Explanation</th>
+            </tr>
+            <tr>
+              <td class="best">Best Case</td>
+              <td class="best">O(1)</td>
+              <td rowspan="3">O(1)</td>
+              <td>Element found at first position</td>
+            </tr>
+            <tr>
+              <td class="average">Average Case</td>
+              <td class="average">O(n)</td>
+              <td>Element found at middle position</td>
+            </tr>
+            <tr>
+              <td class="worst">Worst Case</td>
+              <td class="worst">O(n)</td>
+              <td>Element at last position or not found</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Detailed Analysis:</h3>
+        <p><strong>Best Case:</strong> O(1) when the target element is at the first position</p>
+        <p><strong>Average Case:</strong> O(n/2) ≈ O(n) when element is at middle position on average</p>
+        <p><strong>Worst Case:</strong> O(n) when element is at last position or not present</p>
+        <p><strong>Space Complexity:</strong> O(1) as it uses only constant extra space</p>
+      </div>
+
+      <!-- Advantages & Disadvantages -->
+      <div class="theory-section">
+        <h2>⚖️ Advantages & Disadvantages</h2>
+
+        <h3>✅ Advantages:</h3>
+        <p>• <strong>Simple Implementation:</strong> Very easy to understand and code</p>
+        <p>• <strong>No Preprocessing:</strong> Works directly on unsorted arrays</p>
+        <p>• <strong>Memory Efficient:</strong> Uses only O(1) extra space</p>
+        <p>• <strong>Works on Any Data:</strong> Can search any comparable data type</p>
+        <p>• <strong>Good for Small Arrays:</strong> Efficient for small datasets</p>
+
+        <h3>❌ Disadvantages:</h3>
+        <p>• <strong>Slow for Large Arrays:</strong> O(n) time complexity is inefficient</p>
+        <p>• <strong>No Early Termination:</strong> Must check every element in worst case</p>
+        <p>• <strong>Not Scalable:</strong> Performance degrades linearly with data size</p>
+        <p>• <strong>Better Alternatives Exist:</strong> Binary search is much faster for sorted data</p>
+      </div>
+
+      <!-- Implementation Code -->
+      <div class="theory-section-code">
+        <h2>💻 Implementation Code</h2>
+
+        <h3>Python Implementation:</h3>
+        <div class="algorithm-code">
+          <pre class="code">
+def linear_search(arr, target):
+    """
+    Perform linear search on an array
+    Returns index if found, -1 otherwise
+    """
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i  # Element found at index i
+    return -1  # Element not found
+
+# Example usage
+arr = [64, 34, 25, 12, 22, 11, 90]
+target = 22
+
+result = linear_search(arr, target)
+
+if result != -1:
+    print(f"Element {target} found at index {result}")
+else:
+    print(f"Element {target} not found in array")
+          </pre>
+        </div>
+
+        <h3>JavaScript Implementation:</h3>
+        <div class="algorithm-code">
+          <pre class="code">
+function linearSearch(arr, target) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+const arr = [64, 34, 25, 12, 22, 11, 90];
+const target = 22;
+const result = linearSearch(arr, target);
+
+if (result !== -1) {
+    console.log(`Element ${target} found at index ${result}`);
+} else {
+    console.log(`Element ${target} not found in array`);
+}
+          </pre>
+        </div>
+
+        <h3>C++ Implementation:</h3>
+        <div class="algorithm-code">
+          <pre class="code">
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int linearSearch(const std::vector&lt;int&gt;& arr, int target) {
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    std::vector&lt;int&gt; arr = {64, 34, 25, 12, 22, 11, 90};
+    int target = 22;
+    
+    int result = linearSearch(arr, target);
+    
+    if (result != -1) {
+        std::cout << "Element " << target << " found at index " 
+                  << result << std::endl;
+    } else {
+        std::cout << "Element " << target << " not found" << std::endl;
+    }
+    
+    return 0;
+}
+          </pre>
+        </div>
+      </div>
+
+      <!-- Applications Section -->
+      <div class="theory-section">
+        <h2>🚀 Real-World Applications</h2>
+
+        <h3>Common Use Cases:</h3>
+        <p>• <strong>Phone Book Search:</strong> Finding a contact in unsorted phone directory</p>
+        <p>• <strong>Database Records:</strong> Searching through unindexed database records</p>
+        <p>• <strong>Web Search:</strong> Basic text search in documents or web pages</p>
+        <p>• <strong>File Systems:</strong> Finding files in unsorted directory listings</p>
+        <p>• <strong>Memory Search:</strong> Locating specific data in memory arrays</p>
+        <p>• <strong>Game Development:</strong> Finding objects or items in game inventories</p>
+
+        <h3>When to Use Linear Search:</h3>
+        <p>• When data is unsorted and sorting would be expensive</p>
+        <p>• For small datasets where O(n) performance is acceptable</p>
+        <p>• When you need to find all occurrences of an
+        <p>• In situations where binary search cannot be applied</p>
+        <p>• For one-time searches where preprocessing isn't worth it</p>
+      </div>
+
+      <!-- Comparison Section -->
+      <div class="theory-section">
+        <h2>🔄 Comparison with Other Search Algorithms</h2>
+
+        <table class="complexity-table">
+          <tr>
+            <th>Algorithm</th>
+            <th>Time Complexity</th>
+            <th>Space Complexity</th>
+            <th>Data Requirement</th>
+            <th>Best Use Case</th>
+          </tr>
+          <tr>
+            <td>Linear Search</td>
+            <td>O(n)</td>
+            <td>O(1)</td>
+            <td>Any order</td>
+            <td>Small/unsorted data</td>
+          </tr>
+          <tr>
+            <td>Binary Search</td>
+            <td>O(log n)</td>
+            <td>O(1)</td>
+            <td>Sorted</td>
+            <td>Large sorted data</td>
+          </tr>
+          <tr>
+            <td>Hash Search</td>
+            <td>O(1) avg</td>
+            <td>O(n)</td>
+            <td>Hashable</td>
+            <td>Fast lookups</td>
+          </tr>
+        </table>
+
+        <h3>Key Takeaways:</h3>
+        <p>• Linear search is the most versatile but least efficient for large data</p>
+        <p>• Binary search is much faster but requires sorted data</p>
+        <p>• Hash-based search is fastest but requires additional memory</p>
+        <p>• Choose based on data characteristics and performance requirements</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2024 AlgoVision. Educational tool for algorithm visualization.</p>
+  </div>
+  <script src="./Assets/JS/linear_search.js"></script>
+</body>
+</html>

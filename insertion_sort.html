@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertion Sort Visualizer</title>
+    <link rel="stylesheet" href="./Assets/CSS/insertion_sort.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Theory Button -->
+    <button class="theory-button" onclick="showTheory()">📚 Theory</button>
+
+    <header>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">AlgoVision</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <!-- Main Visualization Page -->
+        <div id="mainPage" class="page-content">
+            <h1 class="heading">Insertion Sort with Voice</h1>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <div class="input-row">
+                        <label for="elementCount">How many elements do you want to sort?</label>
+                        <input type="number" id="elementCount" placeholder="e.g., 5" min="1" max="10" value="5">
+                        <button onclick="generateInputs()">Generate Inputs</button>
+                    </div>
+
+                    <div id="dynamicInputs" style="display: none;">
+                        <div class="input-row" style="flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                            <span style="width: 100%; text-align: center; color: var(--text-secondary);">Enter the elements:</span>
+                            <div id="numberInputs" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
+                        </div>
+                        <div class="input-row" style="margin-top: 15px;">
+                            <button onclick="startSorting()">Start Sorting</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <div id="bars"></div>
+            </div>
+
+            <!-- Code Section -->
+            <div class="code-section">
+                <div class="code">
+                    <h2>ALGORITHM LOGIC</h2>
+                    <div id="l1">for i = 1 to n-1</div>
+                    <div id="l2">&nbsp;&nbsp;key = arr[i]</div>
+                    <div id="l3">&nbsp;&nbsp;j = i - 1</div>
+                    <div id="l4">&nbsp;&nbsp;while j >= 0 and arr[j] > key</div>
+                    <div id="l5">&nbsp;&nbsp;&nbsp;&nbsp;arr[j+1] = arr[j]</div>
+                    <div id="l6">&nbsp;&nbsp;&nbsp;&nbsp;j = j - 1</div>
+                    <div id="l7">&nbsp;&nbsp;arr[j+1] = key</div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls">
+                <button onclick="pause()">⏸ Pause</button>
+                <button onclick="resume()">▶ Play</button>
+                <button onclick="toggleNarration()">🔊 Narration: <span id="voiceState">ON</span></button>
+                <button onclick="reset()">🔁 Reset</button>
+            </div>
+        </div>
+
+        <!-- Theory Page -->
+        <div id="theoryPage" class="page-content hidden">
+            <button class="back-button" onclick="showMain()">← Back to Visualization</button>
+
+            <h1 class="heading">Insertion Sort - Theory & Analysis</h1>
+
+            <!-- Overview Section -->
+            <div class="theory-section">
+                <h2>📖 Algorithm Overview</h2>
+                <button onclick="downloadTheoryPDF()" class="download-button">📥 Download Theory PDF</button>
+                <p>Insertion Sort is a simple sorting algorithm that builds the final sorted array one element at a time. It is much less efficient on large lists than more advanced algorithms such as quicksort, heapsort, or merge sort.</p>
+
+                <p>The algorithm works by taking elements from the unsorted portion and inserting them into their correct position in the sorted portion of the array, similar to how you might sort playing cards in your hands.</p>
+
+                <h3>Key Characteristics:</h3>
+                <p>• <strong>In-place:</strong> Only requires O(1) additional memory space</p>
+                <p>• <strong>Stable:</strong> Equal elements maintain their relative order</p>
+                <p>• <strong>Adaptive:</strong> Performs better on partially sorted input</p>
+                <p>• <strong>Online:</strong> Can sort elements as they arrive</p>
+                <p>• <strong>Simple:</strong> Easy to understand and implement</p>
+            </div>
+
+            <!-- Algorithm Section -->
+            <div class="theory-section">
+                <h2>🔧 Detailed Algorithm</h2>
+                
+                <h3>Step-by-Step Process:</h3>
+                <p><strong>Step 1:</strong> Start with the second element (index 1) as the current element</p>
+                <p><strong>Step 2:</strong> Compare the current element with elements in the sorted portion</p>
+                <p><strong>Step 3:</strong> Shift larger elements one position to the right</p>
+                <p><strong>Step 4:</strong> Insert the current element at its correct position</p>
+                <p><strong>Step 5:</strong> Repeat for all remaining elements</p>
+            </div>
+
+            <!-- Time Complexity Section -->
+            <div class="theory-section">
+                <h2>⏱️ Time & Space Complexity Analysis</h2>
+
+                <div class="table-container">
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Case</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Explanation</th>
+                        </tr>
+                        <tr>
+                            <td class="best">Best Case</td>
+                            <td class="best">O(n)</td>
+                            <td rowspan="3">O(1)</td>
+                            <td>Array is already sorted</td>
+                        </tr>
+                        <tr>
+                            <td class="average">Average Case</td>
+                            <td class="average">O(n²)</td>
+                            <td>Random order elements</td>
+                        </tr>
+                        <tr>
+                            <td class="worst">Worst Case</td>
+                            <td class="worst">O(n²)</td>
+                            <td>Array sorted in reverse order</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Detailed Analysis:</h3>
+                <p><strong>Best Case:</strong> O(n) when array is already sorted - only n-1 comparisons needed</p>
+                <p><strong>Average Case:</strong> O(n²) with approximately n²/4 comparisons and shifts</p>
+                <p><strong>Worst Case:</strong> O(n²) when array is reverse sorted - maximum comparisons and shifts</p>
+                <p><strong>Space Complexity:</strong> O(1) as it sorts in-place using only constant extra space</p>
+            </div>
+
+            <!-- Advantages & Disadvantages -->
+            <div class="theory-section">
+                <h2>⚖️ Advantages & Disadvantages</h2>
+
+                <h3>✅ Advantages:</h3>
+                <p>• <strong>Simple Implementation:</strong> Easy to understand and code</p>
+                <p>• <strong>Stable Algorithm:</strong> Maintains relative order of equal elements</p>
+                <p>• <strong>In-place Sorting:</strong> Requires only O(1) extra memory</p>
+                <p>• <strong>Adaptive:</strong> Efficient for data sets that are already substantially sorted</p>
+                <p>• <strong>Online:</strong> Can sort a list as it receives it</p>
+                <p>• <strong>Better than Selection/Bubble:</strong> Performs fewer writes than other O(n²) algorithms</p>
+
+                <h3>❌ Disadvantages:</h3>
+                <p>• <strong>Poor Performance on Large Lists:</strong> O(n²) time complexity for large datasets</p>
+                <p>• <strong>More Writes:</strong> More array writes compared to selection sort</p>
+                <p>• <strong>Not Optimal:</strong> Much slower than advanced algorithms like quicksort or mergesort</p>
+            </div>
+
+            <!-- Implementation Code -->
+            <div class="theory-section-code">
+                <h2>💻 Implementation Code</h2>
+
+                <h3>Python Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+# Insertion Sort in Python
+def insertion_sort():
+    a = []
+    n = int(input("Enter the size of array: "))
+    print("Enter the array elements:")
+    for _ in range(n):
+        a.append(int(input()))
+
+    for i in range(1, n):
+        key = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > key:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = key
+
+    print("Sorted elements are:")
+    for num in a:
+        print(num, end=' ')
+
+# Run the function
+insertion_sort()
+                    </pre>
+                </div>
+
+                <h3>Java Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+import java.util.Scanner;
+
+public class InsertionSort {
+    public static void main(String[] args) {
+        int[] a = new int[10];
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the size of array: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter the array elements:");
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        for (int i = 1; i < n; i++) {
+            int key = a[i];
+            int j = i - 1;
+
+            while (j >= 0 && a[j] > key) {
+                a[j + 1] = a[j];
+                j--;
+            }
+            a[j + 1] = key;
+        }
+
+        System.out.println("Sorted elements are:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(a[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+                    </pre>
+                </div>
+
+                <h3>C++ Implementation:</h3>
+                <div class="algorithm-code">
+                    <pre class="code">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[10], n, key, i, j;
+
+    cout << "Enter the size of array: ";
+    cin >> n;
+
+    cout << "Enter the array elements:" << endl;
+    for (i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    for (i = 1; i < n; i++) {
+        key = a[i];
+        j = i - 1;
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+
+    cout << "Sorted elements are:" << endl;
+    for (i = 0; i < n; i++) {
+        cout << a[i] << " ";
+    }
+
+    return 0;
+}
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Comparison with Other Algorithms -->
+            <div class="theory-section">
+                <h2>📊 Comparison with Other Sorting Algorithms</h2>
+
+                <div class="table-container">
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Best Case</th>
+                            <th>Average Case</th>
+                            <th>Worst Case</th>
+                            <th>Space</th>
+                            <th>Stable</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Insertion Sort</strong></td>
+                            <td class="best">O(n)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="best">O(1)</td>
+                            <td class="best">Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Selection Sort</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="best">O(1)</td>
+                            <td class="worst">No</td>
+                        </tr>
+                        <tr>
+                            <td>Bubble Sort</td>
+                            <td class="best">O(n)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="best">O(1)</td>
+                            <td class="best">Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Merge Sort</td>
+                            <td class="best">O(n log n)</td>
+                            <td class="best">O(n log n)</td>
+                            <td class="best">O(n log n)</td>
+                            <td class="average">O(n)</td>
+                            <td class="best">Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Quick Sort</td>
+                            <td class="best">O(n log n)</td>
+                            <td class="best">O(n log n)</td>
+                            <td class="worst">O(n²)</td>
+                            <td class="average">O(log n)</td>
+                            <td class="worst">No</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>When to Use Insertion Sort:</h3>
+                <p>• <strong>Small datasets:</strong> Efficient for arrays with less than 50 elements</p>
+                <p>• <strong>Nearly sorted data:</strong> Performs exceptionally well on partially sorted arrays</p>
+                <p>• <strong>Online sorting:</strong> When you need to sort data as it arrives</p>
+                <p>• <strong>Memory constraints:</strong> When space complexity is critical (only O(1) extra space)</p>
+                <p>• <strong>Simple implementation needed:</strong> When code simplicity is more important than performance</p>
+            </div>
+
+            <!-- Real-world Applications -->
+            <div class="theory-section">
+                <h2>🌍 Real-world Applications</h2>
+                
+                <h3>Common Use Cases:</h3>
+                <p>• <strong>Hybrid Algorithms:</strong> Used in Timsort (Python's default sort) for small subarrays</p>
+                <p>• <strong>Online Gaming:</strong> Sorting player scores as they come in real-time</p>
+                <p>• <strong>Small Database Operations:</strong> Sorting small result sets efficiently</p>
+                <p>• <strong>Embedded Systems:</strong> Where memory is limited and simplicity is key</p>
+                <p>• <strong>Educational Purposes:</strong> Teaching fundamental sorting concepts</p>
+                <p>• <strong>Card Games:</strong> Sorting cards in hand (natural human sorting behavior)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" title="GitHub">👨‍💻</a>
+            <a href="#" title="LinkedIn">💼</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Email">📧</a>
+        </div>
+        <p>&copy; 2024 AlgoVision. Made with ❤️ for learning algorithms.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function showTheory() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('theoryPage').classList.remove('hidden');
+        }
+
+        function showMain() {
+            document.getElementById('theoryPage').classList.add('hidden');
+            document.getElementById('mainPage').classList.remove('hidden');
+        }
+
+        // Placeholder functions - replace with your actual JS
+        function generateInputs() { console.log('Generate inputs'); }
+        function startSorting() { console.log('Start sorting'); }
+        function pause() { console.log('Pause'); }
+        function resume() { console.log('Resume'); }
+        function toggleNarration() { console.log('Toggle narration'); }
+        function reset() { console.log('Reset'); }
+        function downloadTheoryPDF() { console.log('Download PDF'); }
+    </script>
+</body>
+</html>

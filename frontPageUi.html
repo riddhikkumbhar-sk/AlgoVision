@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./Assets/CSS/frontPageUi.css">
+</head>
+
+<body>
+    <!-- Professional Background -->
+    <div class="animated-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-elements" id="codeElements"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                   <a href="#" class="logo">AlgoVision</a>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#data-structures">Data Structures</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#exam-portal">Exam Portal</a></li>
+                    <li><a href="./faq.html">FAQ</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li id="loginLink"><a href="./loginPage.html" class="login-btn">Login</a></li>
+                    <!-- Profile dropdown (hidden by default) -->
+                    <li id="userProfileContainer" style="display: none;">
+                        <div class="profile-dropdown">
+                            <button id="profileButton" class="profile-button">
+                                <img src="./Assets/Image/user-accounts-icon.png" style="width:30px;margin-top: 13px;">
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#" id="logoutButton">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Enhanced Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i>
+                    <span>Interactive Learning Platform</span>
+                </div>
+                <h1 class="hero-title">Visualization of Data Structures & Algorithms</h1>
+                <p class="hero-subtitle">Transform complex algorithms into intuitive visual experiences. Learn,
+                    practice, and master DSA concepts through interactive animations and real-time demonstrations.</p>
+                <div class="hero-buttons">
+                    <a href="#algorithms" class="cta-button primary">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Start Learning</span>
+                    </a>
+                    <a href="#exam-portal" class="cta-button secondary">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Take Quiz</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Algorithms</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Data Structures</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Practice Problems</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-slider">
+                <div class="slider-container">
+                    <div class="slider-wrapper" id="sliderWrapper">
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=500&h=400&fit=crop"
+                                alt="Sorting Algorithm Visualization">
+                            <div class="slide-overlay">
+                                <div class="slide-title">Sorting Algorithms</div>
+                                <div class="slide-description">Watch bubble sort, merge sort, and quick sort in action
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="./Assets/Image/searching_algorithm.jpg" alt="Search Algorithm Visualization">
+                            <div class="slide-overlay">
+                                <div class="slide-title">Searching Algorithms</div>
+                                <div class="slide-description">Explore BFS, DFS, and shortest path algorithms</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=400&fit=crop"
+                                alt="Tree Structure Visualization">
+                            <div class="slide-overlay">
+                                <div class="slide-title">Tree Structures</div>
+                                <div class="slide-description">Binary trees, AVL trees, and traversal methods</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="./Assets/Image/stack_algo.jpg" alt="Stack Visualization">
+                            <div class="slide-overlay">
+                                <div class="slide-title">Stack Visualization</div>
+                                <div class="slide-description">Master LIFO operations and stack applications</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="slider-nav prev" onclick="changeSlide(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-nav next" onclick="changeSlide(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="slider-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Features Section with Timeline Design -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Platform Features</span>
+                </div>
+                <h2 class="section-title">Powerful Learning Experience</h2>
+                <p class="section-subtitle">Everything you need to master data structures and algorithms through
+                    interactive visualization</p>
+            </div>
+
+            <div class="features-timeline">
+                <div class="timeline-line"></div>
+
+                <div class="feature-item scroll-animate" data-delay="0">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <img src="./Assets/Image/light.png" style="width: 40px;">
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Interactive Visualizations</h3>
+                        <p>Watch algorithms come to life with step-by-step animated visualizations that make complex
+                            concepts easy to understand and remember.</p>
+                        <div class="feature-tags">
+                            <span class="tag">Real-time</span>
+                            <span class="tag">Step-by-step</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item scroll-animate" data-delay="200">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <img src="./Assets/Image/newFeature1.png" style="width: 50px;">
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Real-time Code Execution</h3>
+                        <p>Run and modify code in real-time while seeing the visual representation of data structures
+                            and algorithm execution processes.</p>
+                        <div class="feature-tags">
+                            <span class="tag">Live coding</span>
+                            <span class="tag">Instant feedback</span>
+                            <span class="tag">Visual output</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item scroll-animate" data-delay="400">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <img src="./Assets/Image/icons8-graph-50.png" style="width: 40px;">
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Performance Analysis</h3>
+                        <p>Analyze time and space complexity with detailed performance metrics, comparison tools, and
+                            optimization suggestions.</p>
+                        <div class="feature-tags">
+                            <span class="tag">Big O Analysis</span>
+                            <span class="tag">Benchmarking</span>
+                            <span class="tag">Optimization</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item scroll-animate" data-delay="600">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <img src="./Assets/Image/icons8-literature-50 (1).png" style="width: 40px;">
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Educational Content</h3>
+                        <p>Comprehensive tutorials, detailed explanations, and progressive practice problems designed
+                            for learners at all skill levels.</p>
+                        <div class="feature-tags">
+                            <span class="tag">Tutorials</span>
+                            <span class="tag">Practice</span>
+                            <span class="tag">Progressive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item scroll-animate" data-delay="600">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <img src="./Assets/Image/icons8-voice-50.png" style="width: 35px;">
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Voice Narration</h3>
+                        <p>Clear and engaging voice explanations to guide you through every algorithm step, making
+                            learning more interactive and easier to follow.</p>
+                        <div class="feature-tags">
+                            <span class="tag">Audio</span>
+                            <span class="tag">Interactive</span>
+                            <span class="tag">Accessible</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="feature-item scroll-animate" data-delay="1000">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            
+                            <img src="./Assets/Image/icons8-asana-24.png" style="width: 40px;">
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Multi-platform Support</h3>
+                        <p>Access your learning materials anywhere with full responsive design and seamless
+                            cross-platform compatibility across all devices.</p>
+                        <div class="feature-tags">
+                            <span class="tag">Responsive</span>
+                            <span class="tag">Cross-platform</span>
+                            <span class="tag">Mobile-ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Structures Section -->
+    <section class="data-structures section" id="data-structures">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-database"></i>
+                    <span>Core Concepts</span>
+                </div>
+                <h2 class="section-title">Data Structures</h2>
+                <p class="section-subtitle">Explore fundamental and advanced data structures with interactive examples
+                    and real-time visualizations</p>
+            </div>
+
+            <div class="ds-grid">
+                <div class="ds-card scroll-animate click-effect" onclick="showDataStructure('array')" data-delay="0">
+                    <div class="ds-header">
+                        <div class="ds-visual">
+                            <div class="array-visual">
+                                <div class="array-element">1</div>
+                                <div class="array-element">2</div>
+                                <div class="array-element">3</div>
+                                <div class="array-element">4</div>
+                            </div>
+                        </div>
+                        <div class="ds-title">Arrays</div>
+                    </div>
+                    <p class="ds-description">Linear collection of elements stored in contiguous memory locations with
+                        constant-time access</p>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <span class="operation">Access</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Search</span>
+                            <span class="time-complexity fair">O(n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Insert</span>
+                            <span class="time-complexity fair">O(n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Delete</span>
+                            <span class="time-complexity fair">O(n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-card scroll-animate click-effect" onclick="showDataStructure('linkedlist')"
+                    data-delay="100">
+                    <div class="ds-header">
+                        <div class="ds-visual">
+                            <div class="linkedlist-visual">
+                                <div class="node">
+                                    <div class="data">A</div>
+                                    <div class="pointer">→</div>
+                                </div>
+                                <div class="node">
+                                    <div class="data">B</div>
+                                    <div class="pointer">→</div>
+                                </div>
+                                <div class="node">
+                                    <div class="data">C</div>
+                                    <div class="pointer">∅</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ds-title">Linked List</div>
+                    </div>
+                    <p class="ds-description">Dynamic data structure with nodes containing data and pointers to the next
+                        element</p>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <span class="operation">Access</span>
+                            <span class="time-complexity fair">O(n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Search</span>
+                            <span class="time-complexity fair">O(n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Insert</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Delete</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-card scroll-animate click-effect" onclick="showDataStructure('stack')" data-delay="200">
+                    <div class="ds-header">
+                        <div class="ds-visual">
+                            <div class="stack-visual">
+                                <div class="stack-element top">Top</div>
+                                <div class="stack-element">C</div>
+                                <div class="stack-element">B</div>
+                                <div class="stack-element bottom">A</div>
+                                <div class="stack-label">LIFO</div>
+                            </div>
+                        </div>
+                        <div class="ds-title">Stack</div>
+                    </div>
+                    <p class="ds-description">LIFO (Last In First Out) data structure for managing function calls and
+                        expressions</p>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <span class="operation">Push</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Pop</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Top</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Empty</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-card scroll-animate click-effect" onclick="showDataStructure('queue')" data-delay="300">
+                    <div class="ds-header">
+                        <div class="ds-visual">
+                            <div class="queue-visual">
+                                <div>
+                                    <div class="queue-element">A</div>
+                                    <div class="queue-element">B</div>
+                                    <div class="queue-element">C</div>
+                                </div>
+                                <div class="queue-pointer">→</div>
+                                <div class="queue-labels">
+                                    <span class="front">Front</span>
+                                    <span class="rear">Rear</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ds-title">Queue</div>
+                    </div>
+                    <p class="ds-description">FIFO (First In First Out) data structure for processing elements in order
+                    </p>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <span class="operation">Enqueue</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Dequeue</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Front</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Rear</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-card scroll-animate click-effect" onclick="showDataStructure('tree')" data-delay="400">
+                    <div class="ds-header">
+                        <div class="ds-visual">
+                            <div class="tree-visual">
+                                <div class="tree-level">
+                                    <div class="tree-node root">A</div>
+                                </div>
+                                <div class="tree-level">
+                                    <div class="tree-node">B</div>
+                                    <div class="tree-node">C</div>
+                                </div>
+                                <div class="tree-level">
+                                    <div class="tree-node">D</div>
+                                    <div class="tree-node">E</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ds-title">Binary Tree</div>
+                    </div>
+                    <p class="ds-description">Hierarchical structure with parent-child relationships for efficient
+                        searching and sorting</p>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <span class="operation">Search</span>
+                            <span class="time-complexity excellent">O(log n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Insert</span>
+                            <span class="time-complexity excellent">O(log n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Delete</span>
+                            <span class="time-complexity excellent">O(log n)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Traverse</span>
+                            <span class="time-complexity fair">O(n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-card scroll-animate click-effect" onclick="showDataStructure('graph')" data-delay="500">
+                    <div class="ds-header">
+                        <div class="ds-visual">
+                            <div class="graph-visual">
+                                <div class="graph-node" style="top: 10px; left: 20px;">A</div>
+                                <div class="graph-node" style="top: 40px; left: 50px;">B</div>
+                                <div class="graph-node" style="top: 10px; right: 20px;">C</div>
+                            </div>
+                        </div>
+                        <div class="ds-title">Graph</div>
+                    </div>
+                    <p class="ds-description">Non-linear structure with vertices and edges for representing complex
+                        relationships</p>
+                    <div class="complexity-info">
+                        <div class="complexity-item">
+                            <span class="operation">Add Vertex</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Add Edge</span>
+                            <span class="time-complexity good">O(1)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">BFS/DFS</span>
+                            <span class="time-complexity fair">O(V+E)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="operation">Find Path</span>
+                            <span class="time-complexity fair">O(V+E)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Algorithms Section -->
+    <section class="algorithms section" id="algorithms">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-cogs"></i>
+                    <span>Algorithm Categories</span>
+                </div>
+                <h2 class="section-title">Popular Algorithms</h2>
+                <p class="section-subtitle">Master essential algorithms through interactive visualizations and
+                    step-by-step explanations</p>
+            </div>
+
+            <div class="algo-categories">
+                <div class="algo-category scroll-animate click-effect" data-delay="0">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <img src="./Assets/Image/sort.png.png">
+                        </div>
+                        <h3>Sorting Algorithms</h3>
+                    </div>
+                    <div class="algorithms-list">
+                        <div class="algorithm-item" onclick="window.location.href='./bubble_sort.html'">
+                            <span class="algo-name">Bubble Sort</span>
+                            <span class="algo-complexity">O(n²)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='merge_sort.html'">
+                            <span class="algo-name">Merge Sort</span>
+                            <span class="algo-complexity">O(n log n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='insertion_sort.html'">
+                            <span class="algo-name">Insertion Sort</span>
+                            <span class="algo-complexity">O(n²)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='selection_sort.html'">
+                            <span class="algo-name">Selection Sort</span>
+                            <span class="algo-complexity">O(n²)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-category scroll-animate click-effect" data-delay="200">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <img src="./Assets/Image/search.png" style="width: 30px;">
+                        </div>
+                        <h3>Searching Algorithms</h3>
+                    </div>
+                    <div class="algorithms-list">
+                        <div class="algorithm-item" onclick="window.location.href='linear_search.html'">
+                            <span class="algo-name">Linear Search</span>
+                            <span class="algo-complexity">O(n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='binary_search.html'">
+                            <span class="algo-name">Binary Search</span>
+                            <span class="algo-complexity">O(log n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Hash Table Lookup</span>
+                            <span class="algo-complexity">O(1)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Performance Comparison</span>
+                            <span class="algo-complexity">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-category scroll-animate click-effect" data-delay="400">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <img src="./Assets/Image/tree.png.png">
+                        </div>
+                        <h3>Tree & Graph</h3>
+                    </div>
+                    <div class="algorithms-list">
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Binary Tree Traversal</span>
+                            <span class="algo-complexity">O(n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Graph BFS & DFS</span>
+                            <span class="algo-complexity">O(V + E)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Shortest Path</span>
+                            <span class="algo-complexity">O(V²)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Minimum Spanning Tree</span>
+                            <span class="algo-complexity">O(E log V)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-category scroll-animate click-effect" data-delay="600">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <img src="./Assets/Image/stack.png.png" style="width: 30px;">
+                        </div>
+                        <h3>Stack Operations</h3>
+                    </div>
+                    <div class="algorithms-list">
+                        <div class="algorithm-item" onclick="window.location.href='./stackPushPop.html'">
+                            <span class="algo-name">Stack Push/Pop Demo</span>
+                            <span class="algo-complexity">O(1)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Expression Evaluation</span>
+                            <span class="algo-complexity">O(n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Bracket Matching</span>
+                            <span class="algo-complexity">O(n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Function Call Stack</span>
+                            <span class="algo-complexity">O(n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-category scroll-animate click-effect" data-delay="800">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <img src="./Assets/Image/que.png.png" style="width: 40px;">
+                        </div>
+                        <h3>Queue Operations</h3>
+                    </div>
+                    <div class="algorithms-list">
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Queue Enqueue/Dequeue</span>
+                            <span class="algo-complexity">O(1)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Circular Queue Demo</span>
+                            <span class="algo-complexity">O(1)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Priority Queue Viewer</span>
+                            <span class="algo-complexity">O(log n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Breadth-First Applications</span>
+                            <span class="algo-complexity">O(V + E)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-category scroll-animate click-effect" data-delay="1000">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <img src="./Assets/Image/dynamic_coding.png.png">
+                        </div>
+                        <h3>Dynamic Programming</h3>
+                    </div>
+                    <div class="algorithms-list">
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Fibonacci Optimization</span>
+                            <span class="algo-complexity">O(n)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Knapsack Problem Solver</span>
+                            <span class="algo-complexity">O(nW)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Longest Common Subsequence</span>
+                            <span class="algo-complexity">O(mn)</span>
+                        </div>
+                        <div class="algorithm-item" onclick="window.location.href='soon.html'">
+                            <span class="algo-name">Matrix Chain Multiplication</span>
+                            <span class="algo-complexity">O(n³)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Exam Portal Section -->
+    <section class="exam-portal" id="exam-portal">
+        <div class="exam-content">
+            <div class="exam-header">
+                <h2 class="exam-title">Algorithm Mastery Exam Portal</h2>
+                <p class="exam-subtitle">Test your knowledge with comprehensive algorithm assessments and coding
+                    challenges</p>
+            </div>
+
+            <div class="exam-features">
+                <div class="exam-feature click-effect">
+                    <div class="exam-feature-icon">
+                        🧠
+                    </div>
+                    <h4>Smart Assessments</h4>
+                    <p>Adaptive questions that adjust to your skill level</p>
+                </div>
+
+                <div class="exam-feature click-effect">
+                    <div class="exam-feature-icon">
+                        💻
+                    </div>
+                    <h4>Coding Challenges</h4>
+                    <p>Real-world programming problems to solve</p>
+                </div>
+
+                <div class="exam-feature click-effect">
+                    <div class="exam-feature-icon">
+                        📊
+                    </div>
+                    <h4>Progress Tracking</h4>
+                    <p>Detailed analytics and performance insights</p>
+                </div>
+
+                <div class="exam-feature1 click-effect">
+                    <div class="exam-feature-icon">
+                        🏆
+                    </div>
+                    <h4>Certifications</h4>
+                    <p>Earn certificates for algorithm proficiency</p>
+                </div>
+            </div>
+
+            <div class="exam-cta">
+                <a href="./ExamPortal.html" class="exam-button click-effect">
+                    <i class="fas fa-graduation-cap"></i> Start Practice Test
+                </a>
+                <a href="./leaderboard2.html" class="exam-button secondary click-effect">
+                    <i class="fas fa-star"></i> View Leaderboard
+                </a>
+                     <a href="./certificate.html" class="exam-button secondary click-effect">
+                    <i class="fas fa-star"></i> Your Achievement
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+        <div class="tools-content">
+            <h2 class="tool-title">Powerful Learning Tools</h2>
+            <p class="tools-description">
+                AlgoVision provides comprehensive learning tools including algorithm sliders, animation controllers,
+                time complexity graphs, explanation panels, and audio narration. Our interactive environment
+                helps you understand algorithms visually and intuitively, making complex concepts accessible to
+                everyone.
+            </p>
+            <a href="#algorithms" class="cta-button primary click-effect">
+                <i class="fas fa-rocket"></i> Explore Tools
+            </a>
+        </div>
+    </section>
+ <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-code"></i>
+                        <span>AlgoVision</span>
+                    </div>
+                    <p>The ultimate platform for mastering data structures and algorithms through interactive visualizations.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>📧</span>
+                            <span>riddhikkumbhar23@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📱</span>
+                            <span>+91 8149692792</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#">Real-time Visualizations</a></li>
+                        <li><a href="#">Interactive Code Editor</a></li>
+                        <li><a href="#">Performance Analysis</a></li>
+                        <li><a href="#">Voice Narration</a></li>
+                        <li><a href="#">Progress Tracking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Learning</h4>
+                    <ul>
+                        <li><a href="#">Animations</a></li>
+                        <li><a href="#">Practice Problems</a></li>
+                        <li><a href="#">Theory</a></li>
+                        <li><a href="#">Coding Challenges</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Algorithms</h4>
+                    <ul>
+                        <li><a href="#">Sorting</a></li>
+                        <li><a href="#">Searching</a></li>
+                        <li><a href="#">Graph Theory</a></li>
+                        <li><a href="#">Dynamic Programming</a></li>
+                        <li><a href="#">String Algorithms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AlgoVision. All rights reserved. | Built with ❤️ for learners worldwide</p>
+            </div>
+        </div>
+    </footer>
+    <script src="./Assets/JS/frontPageUi.js"></script>
+    <script type="module">
+
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Your Firebase config (same as in login page)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAI8YaQkHgUVlz6Q_bq2vhJFRTGY11Jqlk",
+            authDomain: "algovision-1911c.firebaseapp.com",
+            databaseURL: "https://algovision-1911c-default-rtdb.firebaseio.com",
+            projectId: "algovision-1911c",
+            storageBucket: "algovision-1911c.appspot.com",
+            messagingSenderId: "2763071993",
+            appId: "1:2763071993:web:7f1663feef29be76775d28",
+            measurementId: "G-YHLHE6H08S"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Check auth state
+        onAuthStateChanged(auth, (user) => {
+            const userProfileContainer = document.getElementById('userProfileContainer');
+            const loginLink = document.getElementById('loginLink');
+
+            if (user) {
+                // User is signed in
+                userProfileContainer.style.display = 'block';
+                loginLink.style.display = 'none';
+
+                // Set user profile image if available
+                if (user.photoURL) {
+                    document.getElementById('profileImage').src = user.photoURL;
+                } else {
+                    // Use default image if no photoURL
+                    document.getElementById('profileImage').src = "./Assets/Images/default-user.png";
+                }
+            } else {
+                // User is signed out
+                userProfileContainer.style.display = 'none';
+                loginLink.style.display = 'block';
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutButton').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOut(auth).then(() => {
+                // Sign-out successful
+                window.location.href = "loginPage.html"; // Redirect to login page
+            }).catch((error) => {
+                console.error('Logout error:', error);
+                alert("Logout failed: " + error.message);
+            });
+        });
+    </script>
+</body>
+
+</html>

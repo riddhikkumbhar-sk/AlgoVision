@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlgoVision Leaderboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-blue: #2563eb;
+      --secondary-blue: #1e40af;
+      --accent-cyan: #06b6d4;
+      --accent-purple: #7c3aed;
+      --accent-green: #10b981;
+      --accent-orange: #f59e0b;
+      --accent-pink: #ec4899;
+      
+      --dark-bg: #0f172a;
+      --darker-bg: #020617;
+      --card-bg: #1e293b;
+      --glass-bg: rgba(30, 41, 59, 0.8);
+      --glass-border: rgba(148, 163, 184, 0.2);
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      --shadow-neon: 0 0 20px rgba(37, 99, 235, 0.3);
+      
+      --gradient-primary: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      --gradient-blue: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #06b6d4 100%);
+      --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    }
+
+    body {
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      line-height: 1.7;
+    }
+
+    /* Enhanced Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -2;
+      background: radial-gradient(ellipse at top left, #1e293b 0%, #0f172a 50%, #020617 100%);
+    }
+
+    .grid-pattern {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+      background-size: 100px 100px;
+      animation: gridMove 120s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(100px, 100px); }
+    }
+
+    /* Floating Code Elements */
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .code-element {
+      position: absolute;
+      color: var(--accent-cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      opacity: 0.2;
+      animation: floatCode var(--duration, 20s) infinite linear;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatCode {
+      0% {
+        transform: translateY(100vh) translateX(var(--start-x, 0)) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.2; }
+      100% {
+        transform: translateY(-100px) translateX(var(--end-x, 0)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Glowing Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(45deg, var(--accent-purple), var(--primary-blue));
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .orb:nth-child(2) {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(45deg, var(--accent-cyan), var(--accent-green));
+      top: 60%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+
+    .orb:nth-child(3) {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(45deg, var(--accent-pink), var(--accent-orange));
+      bottom: 20%;
+      left: 60%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 1;
+      margin-top: 100px;
+    }
+
+    /* Enhanced Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+    }
+
+    .navbar {
+      padding: 1.25rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(45deg, var(--primary-blue), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.75rem 1.25rem;
+      border-radius: 50px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .login-btn {
+      background: var(--gradient-primary) !important;
+      color: white !important;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4) !important;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-toggle:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Profile Dropdown */
+    .profile-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-button {
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      height: 50px;
+      width: 50px;
+      background: #00cc66;
+      margin-top: 10px;
+      border: 1px solid #00bfff;
+      border-radius: 1000px;
+    }
+
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-cyan);
+      transition: all 0.3s ease;
+    }
+
+    .profile-icon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 120%;
+      background: var(--card-bg);
+      min-width: 140px;
+      box-shadow: var(--shadow-xl);
+      z-index: 1;
+      border-radius: 0.8rem;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+    }
+
+    .dropdown-content a {
+      color: var(--text-primary);
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--accent-cyan);
+    }
+
+    .profile-dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Header Styles */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(135deg, #fff 0%, var(--accent-cyan) 50%, var(--primary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(37, 99, 235, 0.3);
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 20px rgba(37, 99, 235, 0.3)); }
+      to { filter: drop-shadow(0 0 30px rgba(6, 182, 212, 0.4)); }
+    }
+
+    .header p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      opacity: 0.9;
+    }
+
+    /* Champion Section */
+    .champion-section {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .champion-card {
+      background: var(--gradient-blue);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl), 0 0 40px rgba(59, 130, 246, 0.4);
+      animation: championGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes championGlow {
+      from { box-shadow: var(--shadow-xl), 0 0 40px rgba(59, 130, 246, 0.4); }
+      to { box-shadow: var(--shadow-xl), 0 0 60px rgba(6, 182, 212, 0.6); }
+    }
+
+    .champion-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .crown-animation {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      display: block;
+      text-align: center;
+      animation: bounce 2s infinite, rotate 8s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6));
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .champion-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      position: relative;
+      border: 3px solid rgba(255,255,255,0.4);
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .champion-avatar::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .champion-info {
+      text-align: center;
+    }
+
+    .champion-info h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .champion-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.2);
+      padding: 1rem 1.5rem;
+      border-radius: 0.8rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: block;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* Card-Based Leaderboard */
+    .leaderboard-section {
+      margin-top: 2rem;
+    }
+
+    .leaderboard-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .leaderboard-header h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .leaderboard-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .leaderboard-card {
+      background: var(--glass-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .leaderboard-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .leaderboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    .leaderboard-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .leaderboard-card.rank-1 {
+      border: 2px solid #3b82f6;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .leaderboard-card.rank-2 {
+      border: 2px solid #06b6d4;
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+    }
+
+    .leaderboard-card.rank-3 {
+      border: 2px solid #0ea5e9;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .rank-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-right: 1rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .rank-badge.rank-1 {
+      background: linear-gradient(135deg, #3b82f6, #1e40af);
+      color: white;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .rank-badge.rank-2 {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      color: white;
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .rank-badge.rank-3 {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+    }
+
+    .rank-badge.rank-other {
+      background: var(--card-bg);
+      color: var(--text-primary);
+      border: 2px solid var(--glass-border);
+    }
+
+    .card-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 1rem;
+      overflow: hidden;
+      border: 2px solid var(--glass-border);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .card-avatar:hover {
+      transform: scale(1.1);
+      border-color: var(--primary-blue);
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-email {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      opacity: 0.8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-score {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .score-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .score-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Achievement Badges */
+    .achievement-badges {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge.top-performer {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    }
+
+    .badge.high-scorer {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn.secondary {
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+    }
+
+    .btn.secondary:hover {
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Loading Animation */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-primary);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--glass-border);
+      border-top: 3px solid var(--primary-blue);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      margin: 8% auto;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .close {
+      color: var(--text-secondary);
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close:hover {
+      color: var(--text-primary);
+    }
+
+    .success-message {
+      color: var(--accent-green);
+      font-size: 1rem;
+      margin: 0.8rem 0;
+    }
+
+    /* Animations on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN - MOBILE & TABLET STYLES
+       ============================================ */
+
+    /* Tablet Styles (768px - 1024px) */
+    @media (max-width: 1024px) {
+      .nav-container {
+        padding: 0 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        padding: 1.25rem;
+        margin-top: 90px;
+      }
+
+      .leaderboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .champion-stats {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      }
+    }
+
+    /* Mobile Styles (max-width: 768px) */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+        margin-top: 80px;
+      }
+
+      /* Mobile Navigation */
+      .navbar {
+        padding: 0.75rem 0;
+      }
+
+      .nav-container {
+        flex-wrap: nowrap;
+        padding: 0 0.75rem;
+        position: relative;
+      }
+
+      .mobile-menu-toggle {
+        display: block;
+        order: 3;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+        order: 1;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 0;
+        border-top: 1px solid var(--glass-border);
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+        z-index: 999;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        text-align: left;
+      }
+
+      .nav-links a:hover {
+        background: rgba(6, 182, 212, 0.15);
+      }
+
+      #userProfileContainer {
+        order: 2;
+        margin-right: auto;
+        padding-left: 1rem;
+      }
+
+      .profile-button {
+        height: 40px;
+        width: 40px;
+        margin-top: 0;
+      }
+
+      .profile-dropdown .dropdown-content {
+        right: auto;
+        left: 0;
+      }
+
+      /* Header */
+      .header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .header p {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+      }
+
+      /* Champion Section */
+      .champion-card {
+        padding: 1.5rem 1rem;
+      }
+
+      .crown-animation {
+        font-size: 2.5rem;
+      }
+
+      .champion-avatar {
+        width: 80px;
+        height: 80px;
+      }
+
+      .champion-info h2 {
+        font-size: 1.5rem;
+      }
+
+      .champion-info p {
+        font-size: 0.9rem;
+      }
+
+      .champion-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+
+      .stat-card {
+        padding: 0.8rem 1rem;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      .stat-label {
+        font-size: 0.7rem;
+      }
+
+      /* Leaderboard */
+      .leaderboard-header h3 {
+        font-size: 1.5rem;
+      }
+
+      .leaderboard-header p {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+      }
+
+      .leaderboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .leaderboard-card {
+        padding: 1rem;
+      }
+
+      .rank-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        margin-right: 0.75rem;
+      }
+
+      .card-avatar {
+        width: 50px;
+        height: 50px;
+        margin-right: 0.75rem;
+      }
+
+      .card-name {
+        font-size: 1rem;
+      }
+
+      .card-email {
+        font-size: 0.8rem;
+      }
+
+      .card-score {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .card-score > div:last-child {
+        text-align: left !important;
+      }
+
+      .score-value {
+        font-size: 1.5rem;
+      }
+
+      .score-label {
+        font-size: 0.8rem;
+      }
+
+      .achievement-badges {
+        gap: 0.4rem;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+      }
+
+      /* Actions & Buttons */
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.85rem;
+      }
+
+      /* Modal */
+      .modal-content {
+        margin: 20% auto;
+        padding: 1.25rem;
+        width: 85%;
+      }
+
+      .modal-content h2 {
+        font-size: 1.3rem;
+      }
+
+      .modal-content p {
+        font-size: 0.9rem;
+      }
+
+      /* Loading */
+      .loading {
+        padding: 2rem 1rem;
+      }
+
+      .loading h2 {
+        font-size: 1.3rem;
+      }
+
+      .loading p {
+        font-size: 0.9rem;
+      }
+
+      /* Background Elements */
+      .orb:nth-child(1) {
+        width: 200px;
+        height: 200px;
+      }
+
+      .orb:nth-child(2) {
+        width: 150px;
+        height: 150px;
+      }
+
+      .orb:nth-child(3) {
+        width: 100px;
+        height: 100px;
+      }
+
+      .code-element {
+        font-size: 10px;
+      }
+    }
+
+    /* Small Mobile Styles (max-width: 480px) */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0.75rem;
+        margin-top: 70px;
+      }
+
+      .navbar {
+        padding: 1rem 0;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+      }
+
+      .header p {
+        font-size: 0.85rem;
+      }
+
+      .champion-card {
+        padding: 1.25rem 0.75rem;
+      }
+
+      .crown-animation {
+        font-size: 2rem;
+      }
+
+      .champion-avatar {
+        width: 70px;
+        height: 70px;
+      }
+
+      .champion-info h2 {
+        font-size: 1.3rem;
+      }
+
+      .champion-stats {
+        gap: 0.6rem;
+      }
+
+      .stat-card {
+        padding: 0.6rem 0.8rem;
+      }
+
+      .stat-number {
+        font-size: 1.3rem;
+      }
+
+      .stat-label {
+        font-size: 0.65rem;
+      }
+
+      .leaderboard-header h3 {
+        font-size: 1.3rem;
+      }
+
+      .leaderboard-card {
+        padding: 0.85rem;
+      }
+
+      .rank-badge {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+        margin-right: 0.5rem;
+      }
+
+      .card-avatar {
+        width: 45px;
+        height: 45px;
+        margin-right: 0.5rem;
+      }
+
+      .card-name {
+        font-size: 0.95rem;
+      }
+
+      .card-email {
+        font-size: 0.75rem;
+      }
+
+      .score-value {
+        font-size: 1.3rem;
+      }
+
+      .badge {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.5rem;
+      }
+
+      .btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.8rem;
+      }
+
+      .modal-content {
+        width: 90%;
+        padding: 1rem;
+      }
+
+      .modal-content h2 {
+        font-size: 1.1rem;
+      }
+
+      .close {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Landscape Mobile Styles */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .container {
+        margin-top: 70px;
+      }
+
+      .champion-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .leaderboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-content {
+        margin: 5% auto;
+      }
+    }
+
+    /* Fix for very small screens */
+    @media (max-width: 360px) {
+      .leaderboard-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+
+      .card-header {
+        flex-wrap: wrap;
+      }
+
+      .champion-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .animated-bg,
+      .floating-elements,
+      .orb,
+      header,
+      .actions,
+      .btn {
+        display: none !important;
+      }
+
+      .container {
+        margin-top: 0;
+        padding: 1rem;
+      }
+
+      .leaderboard-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+   <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">AlgoVision</a>
+                
+                <!-- Mobile Menu Toggle Button -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#data-structures">Data Structures</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#exam-portal">Exam Portal</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li id="loginLink"><a href="./loginPage.html" class="login-btn">Login</a></li>
+                    <!-- Profile dropdown (hidden by default) -->
+                    <li id="userProfileContainer" style="display: none;">
+                        <div class="profile-dropdown">
+                            <button id="profileButton" class="profile-button">
+                                <img src="./Assets/Image/user-accounts-icon.png" style="width:30px;margin-top: 13px;" alt="Profile">
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#" id="logoutButton">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+  <!-- Enhanced Background -->
+  <div class="animated-bg">
+    <div class="grid-pattern"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="floating-elements" id="codeElements"></div>
+  </div>
+
+  <div class="container">
+    <div class="header fade-in">
+      <h1><i class="fas fa-trophy"></i> AlgoVision Leaderboard</h1>
+      <p>Where coding excellence meets recognition – celebrating our top performers</p>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <h2>Loading Champions...</h2>
+      <p>Gathering the finest algorithmic achievements</p>
+    </div>
+
+    <div id="content" style="display: none;">
+      <div class="champion-section fade-in">
+        <div class="champion-card">
+          <div class="crown-animation">👑</div>
+          <div class="champion-avatar" id="topPhoto">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="champion-info">
+            <h2 id="topUsername">Grand Champion</h2>
+            <p><i class="fas fa-envelope"></i> <span id="topEmail">champion@algovision.com</span></p>
+          </div>
+          <div class="champion-stats">
+            <div class="stat-card">
+              <span class="stat-number" id="topScore">0</span>
+              <span class="stat-label">Problems Solved</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="topRank">#1</span>
+              <span class="stat-label">Global Rank</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="accuracy">100%</span>
+              <span class="stat-label">Success Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaderboard-section fade-in">
+        <div class="leaderboard-header">
+          <h3><i class="fas fa-medal"></i> Elite Leaderboard</h3>
+          <p>Our community's brightest problem solvers and algorithmic masters</p>
+        </div>
+        <div class="leaderboard-grid" id="leaderboardGrid">
+          <!-- Leaderboard cards will be populated here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Modal -->
+  <div id="emailModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2><i class="fas fa-certificate"></i> Achievement Certificate</h2>
+      <p>Your personalized certificate will be sent to your registered email address.</p>
+      <div class="success-message" id="emailStatus"></div>
+      <button class="btn" onclick="confirmSendEmail()">
+        <i class="fas fa-rocket"></i> Send Certificate
+      </button>
+    </div>
+  </div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAI8YaQkHgUVlz6Q_bq2vhJFRTGY11Jqlk",
+  authDomain: "algovision-1911c.firebaseapp.com",
+  databaseURL: "https://algovision-1911c-default-rtdb.firebaseio.com",
+  projectId: "algovision-1911c",
+  storageBucket: "algovision-1911c.appspot.com",
+  messagingSenderId: "2763071993",
+  appId: "1:2763071993:web:7f1663feef29be76775d28"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+let currentUser = null;
+
+// Create floating code elements
+function createFloatingElements() {
+  const container = document.getElementById('codeElements');
+  const codeSnippets = [
+    'function solve()',
+    'for(let i=0;i<n;i++)',
+    'if(condition)',
+    'return result;',
+    'console.log()',
+    'const data = []',
+    'while(queue.length)',
+    'array.sort()',
+    'map.set(key, value)',
+    'tree.traverse()',
+    'O(log n)',
+    'Binary Search',
+    'Dynamic Programming',
+    'Graph Theory'
+  ];
+
+  for (let i = 0; i < 15; i++) {
+    const element = document.createElement('div');
+    element.className = 'code-element';
+    element.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+    element.style.left = Math.random() * 100 + '%';
+    element.style.setProperty('--duration', (15 + Math.random() * 10) + 's');
+    element.style.setProperty('--delay', Math.random() * 5 + 's');
+    element.style.setProperty('--start-x', (Math.random() - 0.5) * 200 + 'px');
+    element.style.setProperty('--end-x', (Math.random() - 0.5) * 200 + 'px');
+    container.appendChild(element);
+  }
+}
+
+// Initialize floating elements
+createFloatingElements();
+
+// Mobile Menu Toggle Functionality
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const navLinks = document.getElementById('navLinks');
+
+if (mobileMenuToggle) {
+  mobileMenuToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
+    const icon = this.querySelector('i');
+    if (navLinks.classList.contains('active')) {
+      icon.classList.remove('fa-bars');
+      icon.classList.add('fa-times');
+    } else {
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-bars');
+    }
+  });
+
+  // Close menu when clicking on a link
+  const navLinksItems = navLinks.querySelectorAll('a');
+  navLinksItems.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      const icon = mobileMenuToggle.querySelector('i');
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-bars');
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', function(event) {
+    if (!event.target.closest('.nav-container')) {
+      navLinks.classList.remove('active');
+      const icon = mobileMenuToggle.querySelector('i');
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-bars');
+    }
+  });
+}
+
+// Avatar generation with enhanced gradients
+function generateAvatar(name, email) {
+  const gradients = [
+    'linear-gradient(135deg, #667eea, #764ba2)',
+    'linear-gradient(135deg, #f093fb, #f5576c)',
+    'linear-gradient(135deg, #4facfe, #00f2fe)',
+    'linear-gradient(135deg, #43e97b, #38f9d7)',
+    'linear-gradient(135deg, #fa709a, #fee140)',
+    'linear-gradient(135deg, #a8edea, #fed6e3)',
+    'linear-gradient(135deg, #ff9a9e, #fecfef)',
+    'linear-gradient(135deg, #667eea, #764ba2)'
+  ];
+  const index = Math.abs((name + email).split('').reduce((a, b) => a + b.charCodeAt(0), 0)) % gradients.length;
+  return gradients[index];
+}
+
+function createUserAvatar(name, email, photoURL) {
+  const avatar = document.createElement('div');
+  avatar.className = 'card-avatar';
+  avatar.style.background = generateAvatar(name, email);
+
+  if (photoURL && photoURL !== 'null' && photoURL !== '') {
+    const img = document.createElement('img');
+    img.src = photoURL;
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'cover';
+    img.onerror = () => {
+      avatar.innerHTML = name.charAt(0).toUpperCase();
+      avatar.style.display = 'flex';
+      avatar.style.alignItems = 'center';
+      avatar.style.justifyContent = 'center';
+      avatar.style.fontSize = '1.5rem';
+      avatar.style.fontWeight = 'bold';
+      avatar.style.color = 'white';
+    };
+    avatar.appendChild(img);
+  } else {
+    avatar.innerHTML = name.charAt(0).toUpperCase();
+    avatar.style.display = 'flex';
+    avatar.style.alignItems = 'center';
+    avatar.style.justifyContent = 'center';
+    avatar.style.fontSize = '1.5rem';
+    avatar.style.fontWeight = 'bold';
+    avatar.style.color = 'white';
+  }
+
+  return avatar;
+}
+
+// Enhanced top achiever display
+function updateTopAchiever(userData) {
+  document.getElementById('topUsername').textContent = userData.username || userData.displayName || 'Anonymous Champion';
+  document.getElementById('topEmail').textContent = userData.email || 'champion@algovision.com';
+  
+  const score = userData.score || userData.problemsSolved || userData.totalScore || 0;
+  document.getElementById('topScore').textContent = score;
+  
+  const totalAttempts = userData.totalAttempts || userData.attempts || score || 1;
+  const accuracy = Math.round((score / Math.max(totalAttempts, 1)) * 100);
+  document.getElementById('accuracy').textContent = accuracy + '%';
+
+  const topPhoto = document.getElementById('topPhoto');
+  topPhoto.style.background = generateAvatar(userData.username || 'Champion', userData.email || '');
+
+  if (userData.photoURL && userData.photoURL !== 'null' && userData.photoURL !== '') {
+    const img = document.createElement('img');
+    img.src = userData.photoURL;
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'cover';
+    img.style.borderRadius = '50%';
+    img.onerror = () => {
+      topPhoto.innerHTML = (userData.username || 'C').charAt(0).toUpperCase();
+      topPhoto.style.display = 'flex';
+      topPhoto.style.alignItems = 'center';
+      topPhoto.style.justifyContent = 'center';
+      topPhoto.style.fontSize = '2.5rem';
+      topPhoto.style.fontWeight = 'bold';
+      topPhoto.style.color = 'white';
+      topPhoto.style.textShadow = '0 2px 4px rgba(0,0,0,0.3)';
+    };
+    topPhoto.innerHTML = '';
+    topPhoto.appendChild(img);
+  } else {
+    topPhoto.innerHTML = (userData.username || userData.displayName || 'C').charAt(0).toUpperCase();
+    topPhoto.style.display = 'flex';
+    topPhoto.style.alignItems = 'center';
+    topPhoto.style.justifyContent = 'center';
+    topPhoto.style.fontSize = '2.5rem';
+    topPhoto.style.fontWeight = 'bold';
+    topPhoto.style.color = 'white';
+    topPhoto.style.textShadow = '0 2px 4px rgba(0,0,0,0.3)';
+  }
+}
+
+// Create leaderboard card
+function createLeaderboardCard(userData, index) {
+  const card = document.createElement('div');
+  card.className = `leaderboard-card ${index < 3 ? `rank-${index + 1}` : ''}`;
+  card.style.animationDelay = (index * 0.1) + 's';
+
+  const rankBadgeClass = index < 3 ? `rank-${index + 1}` : 'rank-other';
+  const rankIcon = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : (index + 1);
+
+  const score = userData.score || userData.problemsSolved || userData.totalScore || 0;
+  const username = userData.username || userData.displayName || 'Anonymous Coder';
+  const email = userData.email || 'coder@algovision.com';
+
+  const badges = [];
+  if (index < 3) badges.push('<span class="badge top-performer">Top Performer</span>');
+  if (score > 50) badges.push('<span class="badge high-scorer">High Scorer</span>');
+
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="rank-badge ${rankBadgeClass}">
+        ${rankIcon}
+      </div>
+      <div class="card-info">
+        <div class="card-name">${username}</div>
+        <div class="card-email">${email}</div>
+      </div>
+    </div>
+    <div class="card-score">
+      <div>
+        <div class="score-value">${score}</div>
+        <div class="score-label">Problems Solved</div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 1.2rem; font-weight: 600; color: #06b6d4;">Rank #${index + 1}</div>
+        <div class="score-label">Global Position</div>
+      </div>
+    </div>
+    ${badges.length > 0 ? `<div class="achievement-badges">${badges.join('')}</div>` : ''}
+  `;
+
+  const avatar = createUserAvatar(username, email, userData.photoURL);
+  card.querySelector('.card-header').insertBefore(avatar, card.querySelector('.card-info'));
+
+  return card;
+}
+
+// Enhanced leaderboard loading
+async function loadLeaderboard() {
+  try {
+    const usersRef = ref(db, 'users');
+    const snapshot = await get(usersRef);
+    const users = [];
+
+    if (snapshot.exists()) {
+      snapshot.forEach((childSnapshot) => {
+        const userData = childSnapshot.val();
+        users.push({
+          uid: childSnapshot.key,
+          ...userData
+        });
+      });
+    }
+
+    users.sort((a, b) => {
+      const scoreA = a.score || a.problemsSolved || a.totalScore || 0;
+      const scoreB = b.score || b.problemsSolved || b.totalScore || 0;
+      return scoreB - scoreA;
+    });
+
+    if (users.length > 0) {
+      updateTopAchiever(users[0]);
+    }
+
+    const leaderboardGrid = document.getElementById('leaderboardGrid');
+    leaderboardGrid.innerHTML = '';
+
+    users.forEach((userData, index) => {
+      const card = createLeaderboardCard(userData, index);
+      leaderboardGrid.appendChild(card);
+      
+      setTimeout(() => {
+        card.classList.add('fade-in');
+      }, index * 100);
+    });
+
+    if (currentUser) {
+      const userIndex = users.findIndex(user => user.uid === currentUser.uid);
+      const rank = userIndex !== -1 ? userIndex + 1 : 'N/A';
+      document.getElementById('topRank').textContent = '#' + rank;
+    }
+
+  } catch (error) {
+    console.error('Error loading leaderboard:', error);
+    document.getElementById('leaderboardGrid').innerHTML = `
+      <div style="text-align: center; padding: 3rem; color: var(--text-secondary); grid-column: 1 / -1;">
+        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem; color: var(--accent-orange);"></i>
+        <p>Unable to load leaderboard data. Please refresh the page.</p>
+      </div>
+    `;
+  }
+}
+
+// Authentication state listener
+onAuthStateChanged(auth, async (user) => {
+  const loading = document.getElementById('loading');
+  const content = document.getElementById('content');
+  const loginLink = document.getElementById('loginLink');
+  const userProfileContainer = document.getElementById('userProfileContainer');
+
+  if (user) {
+    currentUser = user;
+    loginLink.style.display = 'none';
+    userProfileContainer.style.display = 'block';
+    
+    try {
+      await loadLeaderboard();
+      
+      loading.style.opacity = '0';
+      setTimeout(() => {
+        loading.style.display = 'none';
+        content.style.display = 'block';
+        content.style.opacity = '0';
+        setTimeout(() => {
+          content.style.opacity = '1';
+          content.style.transition = 'opacity 0.8s ease';
+        }, 100);
+      }, 500);
+      
+    } catch (error) {
+      console.error('Error loading leaderboard:', error);
+      alert("Unable to load your achievements. Please try again.");
+      window.location.href = "loginPage.html";
+    }
+  } else {
+    alert("Please sign in to view the leaderboard.");
+    window.location.href = "loginPage.html";
+  }
+});
+
+// Logout functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const logoutButton = document.getElementById('logoutButton');
+  if (logoutButton) {
+    logoutButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      signOut(auth).then(() => {
+        window.location.href = "loginPage.html";
+      }).catch((error) => {
+        console.error('Logout error:', error);
+      });
+    });
+  }
+});
+
+// Modal functions
+window.closeModal = function() {
+  const modal = document.getElementById('emailModal');
+  const content = document.querySelector('.modal-content');
+  
+  content.style.transform = 'scale(0.7) translateY(-50px)';
+  content.style.opacity = '0';
+  
+  setTimeout(() => {
+    modal.style.display = 'none';
+    document.getElementById('emailStatus').innerHTML = '';
+  }, 300);
+};
+
+window.confirmSendEmail = function() {
+  const status = document.getElementById('emailStatus');
+  const userEmail = document.getElementById('topEmail').textContent;
+  
+  status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing your certificate...';
+  
+  setTimeout(() => {
+    status.innerHTML = '<i class="fas fa-paper-plane"></i> Sending to ' + userEmail + '...';
+    
+    setTimeout(() => {
+      status.innerHTML = `
+        <i class="fas fa-check-circle" style="color: var(--accent-green);"></i> 
+        Certificate successfully delivered!<br>
+        <small style="opacity: 0.8;">Check your inbox and spam folder</small>
+      `;
+      
+      setTimeout(() => {
+        closeModal();
+      }, 3000);
+    }, 2000);
+  }, 1500);
+};
+
+window.onclick = function(event) {
+  const modal = document.getElementById('emailModal');
+  if (event.target === modal) {
+    closeModal();
+  }
+};
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>
